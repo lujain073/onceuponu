@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Once Upon U – Personalized Storybooks</title>
+<meta name="description" content="Personalized children's storybooks made in Jordan. Your child becomes the hero of a magical, illustrated adventure — in Arabic or English, printed or PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Nunito:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, magical, premium bedtime-storybook publisher; never childish.
+   IDEA: the site behaves like a storybook you open — the Story Portal.
+   PICTURE: the real Nay illustrations inside an opening book, under drifting stars.
+   COLOUR+TYPE: midnight navy fields, gold light, cream pages; Baloo Bhaijaan 2 headings, Nunito / Tajawal body.
+   LAYOUT: night bands alternate with cream "paper" bands; content max 1200px; mobile-first. */
+:root{color-scheme:light;--navy:#0B1640;--navy2:#131f55;--gold:#FFD166;--gold2:#e9b640;--cream:#FFF7E6;--paper:#fffdf8;--ink:#1b2350;--muted:#5a6284;--lav:#9D7BFF;--line:#eadfc6;--r:14px;
+--hf:"Baloo Bhaijaan 2","Nunito",system-ui,sans-serif;--bf:"Nunito",system-ui,sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+[dir=rtl]{--bf:"Tajawal","Nunito",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16.5px/1.6 var(--bf);overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);line-height:1.08;margin:0 0 .4em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(34px,5.4vw,58px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.night{background:var(--navy);color:#f4eedd}.night .muted{color:#c9c6e0}
+.paper{background:var(--paper)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.7em 1.5em;border-radius:999px;border:2px solid transparent;font:700 16.5px var(--bf);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 6px 0 var(--gold2),0 10px 30px rgba(255,209,102,.25)}
+.btn.gold:hover{transform:translateY(-2px)}.btn.gold:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold2)}
+.btn.line{border-color:currentColor;background:transparent;color:inherit}
+.btn.navy{background:var(--navy);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--lav);outline-offset:3px;border-radius:6px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,247,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:8px max(4vw,14px);max-width:1280px;margin:0 auto}
+.brand img{height:46px;width:auto}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:700;color:var(--ink)}
+.links a[aria-current=page]{background:#fff0c7}
+.icon-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 15px var(--bf);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;text-decoration:none}
+.count{background:var(--navy);color:var(--gold);border-radius:99px;font-size:12px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px}
+#menuBtn{display:none}
+header{position:sticky}
+.nav{position:relative}
+.megaT{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border-radius:10px;border:0;background:none;font:700 16.5px var(--bf);color:var(--ink);cursor:pointer;min-height:44px}
+.megaT svg{width:14px;height:14px;transition:transform .2s}.megaT[aria-expanded=true] svg{transform:rotate(180deg)}
+.megaT[aria-expanded=true],.megaT.cur{background:#fff0c7}
+.mega{position:absolute;inset:100% 0 auto 0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 30px 60px rgba(11,22,64,.18);z-index:49}
+.mega .in{max-width:1240px;margin:0 auto;padding:28px max(4vw,14px) 30px;display:grid;grid-template-columns:1.25fr 1fr 1fr 1.1fr;gap:28px}
+.mega h4{font:700 13.5px var(--bf);color:var(--muted);margin:0 0 10px}
+.mega .lk{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:0 -10px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.mega .lk:hover,.mega .lk:focus-visible{background:#fff6db}
+.mega .lk b{display:block;font-weight:700}.mega .lk small{color:var(--muted);font-size:13.5px;line-height:1.35;display:block}
+.mega .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:16px}
+.mega .feat{background:var(--navy);color:#fff;border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.mega .feat img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.mega .feat div{padding:14px 16px}.mega .feat b{font:700 18px var(--hf);color:var(--gold);display:block}.mega .feat span{font-size:14px;color:#d9d3f0}
+.mega .cta2{margin-top:12px;width:100%}
+.scrim{position:fixed;inset:0;background:rgba(11,22,64,.25);z-index:40}
+@media(max-width:880px){.mega{position:static;box-shadow:none;border:0;background:transparent}.mega .in{grid-template-columns:1fr;padding:4px 0 10px;gap:16px}.mega .feat{display:none}.megaT{width:100%;justify-content:space-between;padding:14px}.links{max-height:calc(100dvh - 120px);overflow-y:auto}.scrim{display:none}}
+@media(max-width:880px){#menuBtn{display:inline-flex}.links{position:absolute;inset:100% 0 auto 0;flex-direction:column;background:var(--cream);padding:8px 14px 16px;border-bottom:1px solid var(--line);display:none}.links.open{display:flex}.links a{padding:14px}.brand{margin-inline-end:auto}.brand img{height:38px}}
+.proto{background:var(--navy);color:var(--gold);font-size:13.5px;text-align:center;padding:6px 12px}
+/* Story Portal hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 20%,#1d2a6e 0%,var(--navy) 60%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:2}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#e3def5;max-width:34em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14.5px;color:#d9d3f0;padding:0;list-style:none}
+.trust li::before{content:"★";color:var(--gold);margin-inline-end:6px}
+.stars{position:absolute;inset:0;z-index:1;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1;transform:scale(.6)}}
+.portal{perspective:1600px;aspect-ratio:2/1.25;position:relative}
+.book{position:absolute;inset:0;direction:ltr;display:grid;grid-template-columns:1fr 1fr;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.book .pg{position:relative;overflow:hidden;background:#000;border:4px solid #f3e3b8}
+.book .pg img{width:100%;height:100%;object-fit:cover}
+.book .l{border-radius:14px 0 0 14px;border-inline-end:0}.book .r{border-radius:0 14px 14px 0}
+.book .cover{position:absolute;top:0;bottom:0;right:0;width:50%;transform-origin:left center;transform-style:preserve-3d;animation:open 1.6s .4s cubic-bezier(.6,.05,.3,1) forwards;z-index:3}
+.cover>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:0 14px 14px 0;overflow:hidden;border:4px solid #f3e3b8}
+.cover .back{transform:rotateY(180deg);background:linear-gradient(90deg,#0b1640,#1a2766);border-radius:14px 0 0 14px}
+.cover img{width:100%;height:100%;object-fit:cover}
+@keyframes open{to{transform:rotateY(-180deg)}}
+.glow{position:absolute;inset:auto 10% -6% 10%;height:30%;background:radial-gradient(closest-side,rgba(255,209,102,.55),transparent);filter:blur(10px);z-index:0}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.portal{order:-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.book .cover{display:none}}
+/* sections */
+.sec-head{max-width:640px;margin-bottom:32px}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.steps{counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline-start:0;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font:800 20px var(--hf);box-shadow:0 0 0 6px rgba(255,209,102,.2)}
+.step:not(:last-child)::after{content:"";position:absolute;top:22px;inset-inline-start:58px;inset-inline-end:-10px;border-top:2px dashed rgba(255,209,102,.5)}
+@media(max-width:600px){.step::after{display:none}}
+.book-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.book-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,22,64,.14)}
+.book-card .cov{aspect-ratio:1;background:var(--navy)}
+.book-card .cov img{width:100%;height:100%;object-fit:cover}
+.book-card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:#f2ecff;color:#4b3a9a}
+.tag.g{background:#fff0c7;color:#6b4d00}
+.price{font:800 20px var(--hf);color:var(--navy);white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.why{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.why div{padding:22px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.why svg{width:34px;height:34px;color:var(--gold2);margin-bottom:8px}
+.occ{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.occ a{flex:0 0 min(240px,70vw);scroll-snap-align:start;padding:22px;border-radius:var(--r);background:var(--navy2);color:#fff;text-decoration:none;border:1px solid rgba(255,209,102,.25)}
+.occ a strong{display:block;font:700 20px var(--hf);color:var(--gold)}
+.note{font-size:14px;padding:10px 14px;border-radius:10px;background:#fff6db;border:1px solid #f0d98c;color:#5a4300}
+.night .note{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.35);color:#ffe7a6}
+/* product */
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gallery figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:center}
+.gallery img{border-radius:10px;aspect-ratio:1;object-fit:cover;width:100%}
+.gallery figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.gnav{display:flex;gap:8px;margin-top:8px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0;font-size:15.5px}
+.facts dt{font-weight:700}.facts dd{margin:0}
+.fmt{display:flex;gap:10px;flex-wrap:wrap}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt>span{display:flex;flex-direction:column;min-width:150px;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opt input:checked+span{border-color:var(--navy);background:#fff6db}
+.opt input:focus-visible+span{outline:3px solid var(--lav)}
+.crumbs{font-size:14px;margin-bottom:16px}.crumbs a{color:var(--muted)}
+/* forms + wizard */
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;font:16px var(--bf);min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #d8ccae;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+.err{color:#b3261e;font-size:14px;margin-top:4px;min-height:1em}
+.hint{font-size:14px;color:var(--muted)}
+.journey{display:flex;gap:0;list-style:none;padding:0;margin:0 0 28px;overflow-x:auto}
+.journey li{flex:1;min-width:58px;text-align:center;font-size:13px;font-weight:700;position:relative;padding-top:42px;color:#a59fb8}
+.journey li::before{content:"★";position:absolute;top:0;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ece5d3;color:#fff;font-size:16px;z-index:1}
+.journey li::after{content:"";position:absolute;top:16px;left:-50%;width:100%;border-top:2px dotted #d8ccae}
+.journey li:first-child::after{display:none}
+[dir=rtl] .journey li::after{left:auto;right:-50%}
+.journey li.done,.journey li.on{color:var(--navy)}
+@media(max-width:520px){.journey li{font-size:11.5px}}
+.journey li.done::before{background:var(--gold2)}
+.journey li.on::before{background:var(--navy);color:var(--gold);box-shadow:0 0 0 6px rgba(255,209,102,.45)}
+.journey li.done::after,.journey li.on::after{border-color:var(--gold2);border-top-style:solid}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px);max-width:820px;margin:0 auto}
+.wnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pick label{cursor:pointer}
+.chip{display:inline-flex}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt>span{min-width:0;flex-direction:row;align-items:center}
+.upl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px;border:2px dashed #d8ccae;border-radius:14px}
+.upl img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.check input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--navy)}
+.flip{position:relative;background:var(--navy);border-radius:16px;padding:16px}
+.flip .pv{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.flip img{aspect-ratio:1;object-fit:cover;width:100%}
+.flip .name-tag{position:absolute;top:24px;inset-inline-start:24px;background:var(--gold);color:var(--navy);font:800 15px var(--hf);padding:4px 12px;border-radius:99px}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#ffe2e0;color:#8c1d18}
+.sum{display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:baseline}
+.sum dt{font-weight:700}.sum dd{margin:0}
+.sum button{font:700 14px var(--bf);background:none;border:0;color:#4b3a9a;text-decoration:underline;cursor:pointer;min-height:36px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.num{text-align:end;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:520px){.row2{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font:700 18px var(--hf);cursor:pointer;min-height:32px}
+.empty{text-align:center;padding:40px 16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:14px;z-index:90;transition:transform .3s;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.wa{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px;fill:#fff}
+footer{background:var(--navy);color:#d9d3f0;padding:56px max(5vw,16px) 90px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
+footer h3{color:var(--gold);font-size:17px}footer a{display:block;padding:5px 0;text-decoration:none;color:#e9e4f7}
+footer .logo{background:var(--cream);border-radius:16px;padding:10px 14px;width:max-content;max-width:100%;margin-bottom:12px}
+footer .logo img{height:54px}
+.news{display:flex;gap:10px;flex-wrap:wrap}.news input{flex:1 1 220px}
+[hidden]{display:none!important}
+.phero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.phero{grid-template-columns:1fr}}
+.pcover{background:var(--navy);border-radius:20px;padding:clamp(10px,2vw,18px);box-shadow:0 30px 60px rgba(11,22,64,.25);position:relative}
+.pcover img{border-radius:12px;width:100%}
+.pcover::after{content:"";position:absolute;inset:auto 10% -18px 10%;height:30px;background:radial-gradient(closest-side,rgba(255,209,102,.5),transparent);filter:blur(6px);z-index:-1}
+.alt-t{font:700 20px var(--hf);color:var(--gold2);margin:-6px 0 12px}
+.hl{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.hl li{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:var(--navy);color:#fff;font-weight:700}
+.hl svg{width:18px;height:18px;color:var(--gold)}
+.inc{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.inc li{padding-inline-start:28px;position:relative}.inc li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;width:20px;height:20px;border-radius:50%;background:#fff0c7;color:#6b4d00;font-size:13px;display:grid;place-items:center;font-weight:800}
+.gallery.tall figure{flex:0 0 min(62%,300px)}
+.gallery figure img{object-fit:cover}
+.ptxt{white-space:pre-line;text-align:center;background:var(--cream);border:2px solid #f0d98c;border-radius:16px;padding:20px;margin-top:14px}
+.ptxt p{font:700 18px/1.7 var(--hf);margin:0}
+.ptxt .ln2{font:400 16.5px/1.7 var(--bf);margin-top:14px;padding-top:14px;border-top:1px dashed #e3cf8f}
+.giftbox{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-top:18px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fff6db,#fff);border:2px solid #f0d98c}
+.giftbox svg{width:110px;height:110px}
+.giftbox .check{margin:8px 0 0;font-weight:700}
+@media(max-width:480px){.giftbox{grid-template-columns:1fr}.giftbox svg{width:90px;height:90px}}
+.gtag{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#6b4d00;background:#fff0c7;border-radius:99px;padding:3px 10px;margin-top:6px}
+.gtog{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;cursor:pointer}.gtog input{width:20px;height:20px;accent-color:var(--navy)}
+.cst{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.cst{grid-template-columns:1fr}}
+.sky{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 100% at 30% 0%,#22307a,#0b1640 65%);border:1px solid rgba(255,209,102,.25);aspect-ratio:5/3}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky .ln{fill:none;stroke:#FFD166;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 7;opacity:.85}
+.sky .draw{animation:dr 2.2s ease forwards}
+@keyframes dr{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.sky .st{opacity:0;animation:pop .5s ease forwards}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.sky .lt{font:800 15px var(--hf);fill:#fff6c9}
+.sky .cap{position:absolute;inset:auto 0 0 0;padding:14px 18px;background:linear-gradient(transparent,rgba(11,22,64,.92));font:700 clamp(18px,2.4vw,24px) var(--hf);color:var(--gold);text-align:center}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.traits li{padding:6px 12px;border-radius:99px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);color:#fff3cf;font-size:14.5px}
+.traits b{color:var(--gold);margin-inline-end:6px;font-family:var(--hf)}
+.cform{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.cform input{flex:1 1 200px}
+.botBtn{position:fixed;bottom:86px;inset-inline-end:18px;z-index:61;width:56px;height:56px;border-radius:50%;border:0;background:var(--navy);color:var(--gold);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
+.botBtn svg{width:28px;height:28px}
+.bot{position:fixed;bottom:18px;inset-inline-end:18px;z-index:80;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 110px));background:var(--paper);border-radius:20px;box-shadow:0 24px 60px rgba(11,22,64,.35);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.bot header{position:static;display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--navy);color:#fff;border:0;backdrop-filter:none}
+.bot header img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--cream)}
+.bot header b{font:700 17px var(--hf);color:var(--gold);display:block}.bot header small{color:#cfcae6}
+.bot header button{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;cursor:pointer}
+.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.5;white-space:pre-line}
+.msg.b{background:#fff;border:1px solid var(--line);align-self:flex-start;border-end-start-radius:4px}
+.msg.u{background:var(--navy);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+.msg a{color:#4b3a9a;font-weight:700}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.qr button{min-height:36px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--gold2);background:#fff6db;color:var(--navy);font:700 13.5px var(--bf);cursor:pointer}
+.bot form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+.bot form input{flex:1;min-height:44px}
+.bot form button{width:48px;border-radius:12px;border:0;background:var(--gold);color:var(--navy);font-size:20px;cursor:pointer}
+[dir=rtl] .bot form button{transform:scaleX(-1)}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#a59fb8;animation:tw 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.skip{position:fixed;top:8px;inset-inline-start:8px;z-index:100;background:var(--gold);color:var(--navy);padding:10px 16px;border-radius:10px;font-weight:700;transform:translateY(-200%)}.skip:focus{transform:none}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="proto" id="protoBar"></div>
+<header><nav class="nav" aria-label="Main">
+  <a class="brand" href="#home"><img src="img/logo-wordmark.webp" width="640" height="141" alt="Once Upon U – personalized stories for little heroes"></a>
+  <div class="links" id="links"></div>
+  <button class="icon-btn" id="langBtn" type="button"></button>
+  <a class="icon-btn" href="#cart" id="cartBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="count" id="cartCount" aria-live="polite">0</span></a>
+  <button class="icon-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr" id="menuLbl" hidden>Menu</span></button>
+</nav><div class="mega" id="mega" hidden></div></header><div class="scrim" id="scrim" hidden></div>
+<main id="main" tabindex="-1"></main>
+<footer id="foot"></footer>
+<a class="wa" id="wa" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<button class="botBtn" id="botBtn" type="button" aria-haspopup="dialog" aria-controls="bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="m12 7.5 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg></button>
+<section class="bot" id="bot" role="dialog" aria-modal="false" aria-labelledby="botTitle" hidden><header><img src="img/logo-emblem.webp" alt="" width="40" height="40"><div><b id="botTitle"></b><small id="botSub"></small></div><button type="button" id="botX" aria-label="Close">×</button></header>
+<div class="log" id="log" aria-live="polite"></div><div class="qr" id="qr"></div><form id="botF"><input type="text" id="botIn" autocomplete="off" maxlength="300"><button aria-label="Send">➤</button></form></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ===== CMS-style content (in the real build this comes from the database / admin) ===== */
+const SETTINGS={currency:"JOD",whatsapp:"962797554446",email:"lujainahmad073@gmail.com",phone:"0797554446",instagram:"",codPrinted:true,giftWrap:3,cliq:true,cliqAlias:"0797554446",cliqName:""};
+const CATS=[{id:"adventures",en:"Adventures",ar:"مغامرات"},{id:"educational",en:"Educational Stories",ar:"قصص تعليمية"},{id:"values",en:"Values & Life Lessons",ar:"قيم ودروس حياة"},{id:"birthday",en:"Birthday Stories",ar:"قصص أعياد الميلاد"},{id:"bedtime",en:"Bedtime Stories",ar:"قصص قبل النوم"},{id:"occasions",en:"Special Occasions",ar:"مناسبات خاصة"}];
+const PRODUCTS=[{slug:"nay-and-the-little-star-keeper",cats:["adventures","values","bedtime"],age:"3–8",pages:20,
+ title:{en:"Nay and the Little Star Keeper",ar:"ناي وحارسة النجوم"},
+ short:{en:"A bedtime adventure about courage, kindness and teamwork, where your child helps a little star find its light.",ar:"مغامرة قبل النوم عن الشجاعة واللطف والتعاون، يساعد فيها طفلك نجمة صغيرة على استعادة نورها."},
+ long:{en:"One calm, starry night, a tiny golden visitor appears at the window. Lumi the star invites your child through a golden portal into the Star Kingdom — across a starry forest, over the Courage Bridge and up to the wise Moon Guardian — to help a little star who has lost its light. Three lights, courage, kindness and helping others, bring the sky back to life, and your child returns home as the Little Star Keeper.",ar:"في ليلة هادئة مليئة بالنجوم، تظهر زائرة ذهبية صغيرة عند النافذة. تدعو النجمة لومي طفلك عبر بوابة ذهبية إلى مملكة النجوم، مرورًا بغابة النجوم وجسر الشجاعة حتى حارس القمر الحكيم، لمساعدة نجمة صغيرة فقدت نورها. ثلاثة أنوار، الشجاعة واللطف ومساعدة الآخرين، تعيد الحياة إلى السماء، ويعود طفلك إلى البيت حارسًا للنجوم الصغيرة."},
+ prices:{printed:18,pdf:7},formats:["printed","pdf"],cover:"img/page-01.webp",
+ gallery:Array.from({length:20},(_,i)=>({src:`img/page-${String(i+1).padStart(2,"0")}.webp`})),preview:["img/page-04.webp","img/page-12.webp"],
+ sample:{en:"Sample pages from Nay's book. Your book is made with your child's name and details.",ar:"صفحات نموذجية من كتاب ناي. كتابك يُصنع باسم طفلك وتفاصيله."},
+ inc:{en:["20 illustrated pages","A personal dedication page","“What did I learn?” values page","Colouring and maze activities","A special star with your child's name"],ar:["٢٠ صفحة مصوّرة","صفحة إهداء خاصة","صفحة «ماذا تعلمت؟»","نشاط تلوين ومتاهة","نجمة خاصة باسم طفلك"]},
+ personal:{photo:true,friends:false,appearance:false},
+ langs:["ar","en"],values:{en:["Courage","Kindness","Helping others"],ar:["الشجاعة","اللطف","مساعدة الآخرين"]}},
+ {slug:"the-little-dinosaur-friend",cats:["adventures","values","educational"],age:"4–7",pages:17,isNew:true,digital:true,genderReq:true,ratio:"1241/1754",langs:["ar","en"],
+ title:{en:"The Little Dinosaur Friend",ar:"صديقي الديناصور"},
+ short:{en:"A little explorer, a lost baby dinosaur and three golden stars — a heart-warming adventure about friendship and courage, starring your child.",ar:"مستكشف صغير، وديناصور صغير تائه، وثلاث نجوم ذهبية… مغامرة دافئة عن الصداقة والشجاعة، وطفلك بطلها."},
+ long:{en:"Your child loves exploring. One lovely morning, a strange sound behind the trees leads to giant footprints — and to Tino, a friendly little green dinosaur who has lost his way home to the magical Valley of Dinosaurs. With an old map marked with three golden stars, the two new friends cross a broken bridge, stay brave when the forest grows dark, and reach for the last star together. The portal opens, Tino is home, and before saying goodbye he gives your child a tiny glowing star — and a promise of more adventures to come.",ar:"يحب طفلك الاستكشاف. وفي صباح جميل، يقوده صوت غريب خلف الأشجار إلى آثار أقدام عملاقة… ثم إلى تينو، ديناصور أخضر صغير ولطيف ضلّ طريقه إلى وادي الديناصورات السحري. ومعهما خريطة قديمة عليها ثلاث نجوم ذهبية، يعبر الصديقان الجسر المكسور، ويتحلّيان بالشجاعة حين تظلم الغابة، ويصلان معًا إلى النجمة الأخيرة. تنفتح البوابة ويعود تينو إلى بيته، وقبل الوداع يهدي طفلك نجمة صغيرة مضيئة… ووعدًا بمغامرات جديدة."},
+ prices:{pdf:7},formats:["pdf"],cover:"img/tino-cover.webp",
+ gallery:[["Cover","الغلاف"],["This book belongs to…","هذا الكتاب الخاص بـ…"],["Dedication","الإهداء"],["Story contents","محتويات القصة"],["A Strange Sound in the Garden","صوت خلف الأشجار"],["Giant Footprints","آثار أقدام عملاقة"],["An Unexpected Friend","لقاء غير متوقع"],["Tino's Little Secret","سر تينو الصغير"],["The Star Map","خريطة النجوم"],["The Broken Bridge","الجسر المكسور"],["A Brave Little Heart","قلب شجاع"],["The Last Star","النجمة الأخيرة"],["The Valley of Dinosaurs","وادي الديناصورات"],["A Promise Under the Stars","وعد تحت النجوم"],["Activity: the three stars","نشاط: النجوم الثلاث"],["What did Tino teach us?","ماذا علّمنا تينو؟"],["The end… or a new beginning?","النهاية… أم بداية مغامرة جديدة؟"]].map((g,i)=>({src:`img/tino-${String(i+1).padStart(2,"0")}.webp`,cap:{en:g[0],ar:g[1]}})),
+ preview:["img/tino-07.webp","img/tino-14.webp"],
+ sample:{en:"Pages from our sample book, starring Shahm. Your book is made with your child's name, photo and wording.",ar:"صفحات من النسخة النموذجية وبطلها شهم. كتابك يُصنع باسم طفلك وصورته وبصيغة تناسبه."},
+ values:{en:["Friendship","Courage","Teamwork","Problem-solving","Helping others"],ar:["الصداقة","الشجاعة","العمل الجماعي","حلّ المشكلات","مساعدة الآخرين"]},
+ inc:{en:["17-page illustrated digital storybook","Personalized dedication","Ten story scenes","Interactive star-drawing activity","Learning-values page","Closing page"],ar:["كتاب قصص رقمي مصوّر من ١٧ صفحة","إهداء شخصي","عشرة مشاهد من القصة","نشاط تفاعلي لرسم النجوم","صفحة القيم والدروس","صفحة الختام"]},
+ tpl:{ded:{ar:{m:"إلى {n}\nإلى صغيرنا المحبّ للاستكشاف،\nليظلّ قلبك شجاعًا، وفضولك جميلًا،\nوتجد في كل يوم صديقًا ومغامرة جديدة.",f:"إلى {n}\nإلى صغيرتنا المحبّة للاستكشاف،\nليظلّ قلبكِ شجاعًا، وفضولكِ جميلًا،\nوتجدي في كل يوم صديقًا ومغامرة جديدة."},en:{m:"To {n},\nour little explorer with a big imagination.\nMay his heart stay brave, his curiosity stay beautiful,\nand every day bring him a new friend and a new adventure.",f:"To {n},\nour little explorer with a big imagination.\nMay her heart stay brave, her curiosity stay beautiful,\nand every day bring her a new friend and a new adventure."}},
+  line:{ar:{m:"كان {n} يحبّ الاستكشاف. وفي صباح جميل، سمع صوتًا غريبًا خلف الأشجار… فتوقّف عن اللعب، ثم اقترب بهدوء ليرى من ينادي.",f:"كانت {n} تحبّ الاستكشاف. وفي صباح جميل، سمعت صوتًا غريبًا خلف الأشجار… فتوقّفت عن اللعب، ثم اقتربت بهدوء لترى من ينادي."},en:{m:"{n} loved exploring. One lovely morning, he heard a strange sound behind the trees. He paused, then carefully went closer to find out who was calling.",f:"{n} loved exploring. One lovely morning, she heard a strange sound behind the trees. She paused, then carefully went closer to find out who was calling."}}},
+ seo:{en:{t:"The Little Dinosaur Friend – Personalized Kids Storybook (PDF) | Once Upon U",d:"A personalized dinosaur adventure for ages 4–7: your child and Tino follow three golden stars. Digital illustrated storybook in Arabic & English."},ar:{t:"صديقي الديناصور – قصة أطفال مخصصة باسم طفلك (PDF) | Once Upon U",d:"قصة أطفال مخصصة باسم طفلك لعمر ٤–٧ سنوات: مغامرة مع الديناصور تينو وثلاث نجوم ذهبية. كتاب رقمي مصوّر بالعربية والإنجليزية."}},
+ personal:{photo:true,friends:false,appearance:false}}];
+const SHIP={amman:3,other:5};
+const CITIES={amman:{en:"Amman",ar:"عمّان",areas:["Abdoun","Khalda","Tla' Al-Ali","Jubeiha","Sweifieh","Marj Al-Hamam","Shmeisani","Other"]},zarqa:{en:"Zarqa",ar:"الزرقاء",areas:["New Zarqa","Russeifa","Other"]},irbid:{en:"Irbid",ar:"إربد",areas:["City centre","Al-Husn","Other"]},aqaba:{en:"Aqaba",ar:"العقبة",areas:["City centre","Other"]},salt:{en:"Salt",ar:"السلط",areas:["City centre","Other"]},madaba:{en:"Madaba",ar:"مادبا",areas:["City centre","Other"]},karak:{en:"Karak",ar:"الكرك",areas:["City centre","Other"]},jerash:{en:"Jerash",ar:"جرش",areas:["City centre","Other"]},ajloun:{en:"Ajloun",ar:"عجلون",areas:["City centre","Other"]},mafraq:{en:"Mafraq",ar:"المفرق",areas:["City centre","Other"]}};
+
+const T={en:{proto:"Preview build — orders, sign-ups and photos are not sent or stored yet. Prices are sample prices.",lang:"العربية",nav:{home:"Home",books:"Books",create:"Create Your Book",about:"About",faq:"FAQ",contact:"Contact"},
+heroK:"Every child has a story waiting to be written",h1:"Every Child Deserves to Be the <em>Hero.</em>",lead:"Once Upon U turns your child into the star of a beautifully illustrated storybook — with their name, their dedication and their adventure, in Arabic or English.",cta1:"Create Your Book",cta2:"Explore Our Stories",trust:["Made in Jordan","Arabic & English","Printed or PDF"],
+feat:"Our storybooks",featP:"Magical adventures where your child is the hero — more stories are on their way.",tba:"Price coming soon",tbaNote:"Price coming soon — personalize now and send us your request on WhatsApp.",reqWa:"Send request on WhatsApp",reqMsg:"Hello Once Upon U! I would like to order the personalized book: ",langsL:"Languages",langsV:"Arabic & English",ageBadge:"Ages",digitalOnly:"Digital storybook (PDF). A printed edition is not offered for this story yet.",introT:"The story",hiT:"Story highlights",pagesT:"Look inside",charGender:"Character gender",charGenderH:"So the story says he/she correctly in Arabic and English.",genderErr:"Please choose the character gender.",txtPrev:"Personalized text preview",txtPrevH:"Real wording from the book, written for your child. Illustrations above show our sample character.",newB:"New",view:"View the book",from:"from",
+howT:"How it works",how:[["Tell us about your hero","Your child's name, age and the language you read together."],["Choose the story","Pick the adventure your child will star in."],["Make it theirs","Add a photo and a dedication from you."],["We craft & deliver","Printed and delivered in Jordan, or sent as a PDF."]],
+prevT:"Open a book that already knows their name",prevP:"Every page is written around your child. Here is a real spread from Nay's book — your child's name takes Nay's place.",prevB:"Start personalizing",
+whyT:"Why parents choose Once Upon U",why:[["Truly about them","Their name runs through the story, the dedication and the activity pages."],["Stories with heart","Courage, kindness and helping others, woven gently into the adventure."],["Bilingual by design","Every book is written in Arabic and English, so you choose how you read together."],["Your child's photos stay private","Photos are only used to make your book and are never used for marketing or AI training."]],
+cstT:"Write their name in the stars",cstP:"Every hero deserves a constellation. Type your child's name and watch the night sky draw it, star by star — each letter shines with a little gift.",cstL:"Child's name",cstB:"Light the stars",cstCap:"The {n} Constellation",cstGo:"Make {n} the hero of a real book ✦",cstTry:"Try another name",revT:"Stories from our families",revP:"We have only just opened our doors, so there are no reviews yet. When real families share their thoughts, they will appear here.",
+occT:"A gift for every big moment",occ:[["Birthdays","birthday","A gift with their name on every page."],["New sibling","occasions","Celebrate a new big brother or sister."],["Eid & Ramadan","occasions","A keepsake for family gatherings."],["Bedtime","bedtime","Make tonight's story their own."],["First day of school","educational","Courage for a brand-new start."]],
+spotT:"Inside the book",spot:["20 illustrated pages","A personal dedication page","“What did I learn?” values page","Colouring and maze activities","A special star with your child's name"],
+newsT:"Bedtime stories for your inbox",newsP:"New stories and launch offers, a few times a month.",newsB:"Subscribe",newsOk:"Thank you! (Preview: sign-up is not saved yet.)",email:"Email address",
+booksT:"Our storybooks",booksP:"Personalized stories in Arabic and English. Filter by theme, format or age.",search:"Search stories",all:"All",sort:"Sort",sortF:"Featured",sortL:"Price: low to high",sortH:"Price: high to low",fmt:"Format",anyF:"Any format",printed:"Printed book",pdf:"Digital PDF",noRes:"No stories in this collection yet — new adventures are being written.",ages:"Ages",
+ageL:"Recommended age",fmtL:"Formats",incL:"What's included",timeL:"Production & delivery",time:"Printed: about 5–7 working days, then 1–2 days delivery in Jordan (3 JOD in Amman, 5 JOD outside Amman). PDF: emailed within 2–3 working days.",timeNote:"Timing is a working assumption — confirm with your printer.",pagesL:"Pages",personalize:"Personalize this book",add:"Add to cart",added:"Added to your cart",sample:"Sample pages from Nay's book. Your book is made with your child's name and details.",
+wiz:["Your child","Story","Personalize","Format","Preview","Review"],childName:"Child's first name",age:"Age",gender:"Gender (optional)",girl:"Girl",boy:"Boy",skip:"Prefer not to say",bookLang:"Book language",ded:"Dedication message (optional)",dedH:"Printed on the dedication page. Up to 220 characters.",next:"Continue",back:"Back",
+nameErr:"Please enter your child's first name (letters only, up to 20).",ageErr:"Please choose an age.",pickStory:"Choose your child's story",photo:"Child's photo",photoH:"JPG or PNG, up to 8 MB. A clear, front-facing photo in good light works best. Used only to create this book.",photoBtn:"Choose photo",photoRm:"Remove",consent:"I am the child's parent or legal guardian and I agree to the photo being used only to create this order, as described in the Privacy Policy.",consentErr:"Please confirm parental consent to upload a photo.",mkt:"You may share my child's book in marketing (optional — off by default).",noAppearance:"This story does not offer character appearance options yet.",
+fmtT:"Choose a format",giftT:"Make it a gift 🎁",giftD:"Hand-wrapped in midnight-blue paper with a gold satin ribbon and a little star tag — ready to give, no wrapping needed.",giftL:"Add gift wrapping",giftMsg:"Gift card message (optional)",giftMsgH:"Written on a small card tucked under the ribbon. Up to 150 characters.",giftPdf:"Gift wrapping is available for printed books.",giftRow:"Gift wrapping",giftTag:"Gift wrapped",giftNo:"No",printedD:"Hardcover-quality print, 20 pages, delivered in Jordan.",pdfD:"High-resolution PDF, emailed to you.",
+prevHead:"Preview",prevIll:"Illustrative preview",prevIllP:"These are sample pages from this story, shown with your child's name. Your final book is prepared by our team after you order and shared with you before printing.",dedPrev:"Your dedication",
+review:"Review your order",edit:"Edit",story:"Story",format:"Format",photoL:"Photo",yes:"Uploaded",no:"Not added",price:"Price",delivery:"Delivery",deliveryV:"Calculated at checkout",addOrder:"Add to cart",
+cartT:"Your cart",empty:"Your cart is empty.",browse:"Explore our stories",sub:"Subtotal",ship:"Delivery",total:"Total",checkout:"Checkout",remove:"Remove",qty:"Quantity",forHero:"Hero",
+coT:"Checkout",cust:"Your details",fullName:"Full name",phone:"Mobile number",phoneH:"Jordanian mobile, e.g. 079 123 4567",phoneErr:"Enter a valid Jordanian mobile number (077, 078 or 079).",emailErr:"Enter a valid email address.",nameErr2:"Please enter your full name.",addr:"Delivery address",city:"City",area:"Area",street:"Street, building, floor",streetErr:"Please add your street and building.",pay:"Payment",cod:"Cash on delivery",codD:"For printed books delivered in Jordan.",online:"Pay online with CliQ",onlineD:"Instant transfer from any Jordanian bank or wallet app.",cliqHow:"How to pay with CliQ",cliqSteps:["Open your bank or wallet app and choose CliQ.","Send the order total to our CliQ alias below.","Write your order reference in the transfer note, then enter the transfer reference here (optional)."],cliqAlias:"CliQ alias",cliqName:"Account name",cliqPending:"Our CliQ alias will be added here before launch.",cliqRef:"CliQ transfer reference (optional)",cliqOk:"We will confirm your CliQ payment and start your book. PDF orders are emailed after payment is confirmed.",codNA:"Cash on delivery is for printed books only. Your cart has a PDF, so please pay with CliQ.",payStatus:"Payment",payPend:"Waiting for CliQ confirmation",payCod:"Cash on delivery",place:"Place order",summary:"Order summary",
+okT:"Order received — thank you!",okP:"Preview build: this order was checked but not sent or saved. In the live shop it will appear in the admin dashboard and you'll receive a confirmation on WhatsApp/email.",okRef:"Reference",
+aboutT:"Our story",aboutQ:"Every child has a world of imagination inside them. We turn that imagination into a story they can hold, read, and treasure forever.",aboutP:["Once Upon U began at home in Amman, with one little girl named Nay and a simple wish: a bedtime story where she was the hero.","Each book is designed to celebrate the child's individuality, imagination and personality — their name, their courage, their kindness. We write in Arabic and English, illustrate every page with care, and print books that are meant to be kept, re-read and passed down.","This is not just a book. This is your child's story."],
+faqT:"Questions parents ask",faq:[["How does personalization work?","You tell us your child's name, age and language, choose a story and add a dedication and photo. Our team prepares the book with your child as the hero and shares it before printing."],["How do I upload my child's photo?","In step 3 of Create Your Book, tap “Choose photo”. A clear, front-facing photo in good light works best. Photos are stored privately and used only for your order."],["How long does it take to prepare a book?","Printed books take about 5–7 working days to prepare, plus 1–2 days delivery in Jordan. PDFs are emailed within 2–3 working days."],["Can I order a printed book?","Yes — printed books are delivered across Jordan."],["Can I receive a digital PDF?","Yes — choose Digital PDF in the format step and we'll email it after payment."],["Can I preview the book?","You'll see an illustrative preview while ordering, and our team sends your child's actual pages for approval before printing."],["What countries do you deliver to?","We currently deliver printed books within Jordan. Saudi Arabia, the UAE and other GCC countries are coming soon. PDFs can be sent anywhere."],["Can I request changes?","Yes, before printing. Message us on WhatsApp with your order reference."],["How do I track my order?","You'll receive status updates — Confirmed, In Production, Shipped, Delivered — and can check your order history in your account."]],
+privT:"Privacy & your child's photos",priv:["We collect only what we need to make and deliver your book: your contact details, your child's first name, age, the language and dedication, and an optional photo.","Photos are stored in private storage, never at a public link, and only our production team can open them.","Photos are used only to create your order. We never use children's photos for marketing without a parent's explicit permission, and never to train AI.","Photos are deleted automatically after delivery (default 60 days, adjustable), and you can ask us to delete them sooner at any time.","You can request a copy or deletion of your data by contacting us."],privNote:"Draft policy for review — have it checked before launch.",
+contT:"Contact us",contP:"We'd love to help you create a story to treasure.",contMissing:"Contact details (WhatsApp, email, phone) will appear here once they're added in settings.",
+foot:{tag:"Your Story. Your Magic.",shop:"Shop",help:"Help",co:"Company",privacy:"Privacy",rights:"All rights reserved.",made:"Made with love in Amman, Jordan."}},
+ar:{proto:"نسخة معاينة — الطلبات والاشتراكات والصور لا تُرسل ولا تُحفظ بعد. الأسعار تجريبية.",lang:"English",nav:{home:"الرئيسية",books:"القصص",create:"اصنع كتابك",about:"قصتنا",faq:"الأسئلة",contact:"تواصل معنا"},
+heroK:"لكل طفل حكاية تنتظر أن تُكتب",h1:"كل طفل يستحق أن يكون <em>بطل حكايته.</em>",lead:"في Once Upon U يصبح طفلك نجم كتاب قصص مصوّر بعناية، باسمه وبإهداء منك وبمغامرته الخاصة، بالعربية أو الإنجليزية.",cta1:"اصنع كتابك",cta2:"اكتشف قصصنا",trust:["صُنع في الأردن","عربي وإنجليزي","مطبوع أو PDF"],
+feat:"قصصنا",featP:"مغامرات سحرية بطلها طفلك، وقصص جديدة في الطريق.",tba:"السعر يُعلن قريبًا",tbaNote:"السعر يُعلن قريبًا — خصّص الكتاب الآن وأرسل لنا طلبك على واتساب.",reqWa:"أرسل الطلب على واتساب",reqMsg:"مرحبًا Once Upon U! أرغب بطلب القصة المخصصة: ",langsL:"اللغات",langsV:"العربية والإنجليزية",ageBadge:"العمر",digitalOnly:"كتاب قصص رقمي (PDF). النسخة المطبوعة غير متوفرة لهذه القصة حاليًا.",introT:"القصة",hiT:"قيم القصة",pagesT:"تصفّح الكتاب",charGender:"جنس الشخصية",charGenderH:"حتى تُكتب القصة بصيغة المذكر أو المؤنث بشكل صحيح بالعربية والإنجليزية.",genderErr:"يرجى اختيار جنس الشخصية.",txtPrev:"معاينة النص المخصص",txtPrevH:"صياغة حقيقية من الكتاب مكتوبة لطفلك. الرسومات أعلاه للشخصية النموذجية.",newB:"جديد",view:"شاهد الكتاب",from:"ابتداءً من",
+howT:"كيف تعمل",how:[["عرّفنا على البطل","اسم طفلك وعمره واللغة التي تقرؤون بها معًا."],["اختر القصة","اختر المغامرة التي سيكون طفلك بطلها."],["اجعلها خاصة به","أضف صورة وإهداءً منك."],["نصنعها ونوصلها","طباعة وتوصيل داخل الأردن، أو نسخة PDF."]],
+prevT:"افتح كتابًا يعرف اسم طفلك",prevP:"كل صفحة مكتوبة حول طفلك. هذه صفحات حقيقية من كتاب ناي، ويأخذ اسم طفلك مكان ناي.",prevB:"ابدأ التخصيص",
+whyT:"لماذا يختار الأهل Once Upon U",why:[["عنه هو فعلًا","اسمه في القصة والإهداء وصفحات الأنشطة."],["قصص لها قلب","الشجاعة واللطف ومساعدة الآخرين بأسلوب لطيف داخل المغامرة."],["ثنائي اللغة","كل كتاب مكتوب بالعربية والإنجليزية، وأنتم تختارون لغة القراءة."],["صور طفلك تبقى خاصة","نستخدم الصور لصنع كتابك فقط، ولا نستخدمها في التسويق أو لتدريب الذكاء الاصطناعي."]],
+cstT:"اكتب اسمه في النجوم",cstP:"كل بطل يستحق كوكبة نجوم باسمه. اكتب اسم طفلك وشاهد السماء ترسمه نجمةً نجمة، ولكل حرف صفة جميلة تلمع.",cstL:"اسم الطفل",cstB:"أضئ النجوم",cstCap:"كوكبة {n}",cstGo:"اجعل {n} بطل كتاب حقيقي ✦",cstTry:"جرّب اسمًا آخر",revT:"آراء عائلاتنا",revP:"بدأنا للتو، لذلك لا توجد تقييمات بعد. ستظهر هنا آراء العائلات الحقيقية عندما يشاركونها.",
+occT:"هدية لكل مناسبة",occ:[["أعياد الميلاد","birthday","هدية فيها اسمه في كل صفحة."],["مولود جديد","occasions","احتفلوا بالأخ أو الأخت الكبيرة."],["العيد ورمضان","occasions","ذكرى جميلة للمّة العائلة."],["قبل النوم","bedtime","اجعل حكاية الليلة حكايته."],["أول يوم مدرسة","educational","شجاعة لبداية جديدة."]],
+spotT:"داخل الكتاب",spot:["٢٠ صفحة مصوّرة","صفحة إهداء خاصة","صفحة «ماذا تعلمت؟»","نشاط تلوين ومتاهة","نجمة خاصة باسم طفلك"],
+newsT:"حكايات قبل النوم في بريدك",newsP:"قصص جديدة وعروض الإطلاق، بضع مرات في الشهر.",newsB:"اشترك",newsOk:"شكرًا لك! (معاينة: الاشتراك لا يُحفظ بعد.)",email:"البريد الإلكتروني",
+booksT:"قصصنا",booksP:"قصص مخصصة بالعربية والإنجليزية. صفِّ حسب الموضوع أو الشكل أو العمر.",search:"ابحث عن قصة",all:"الكل",sort:"الترتيب",sortF:"المميزة",sortL:"السعر: من الأقل",sortH:"السعر: من الأعلى",fmt:"الشكل",anyF:"أي شكل",printed:"كتاب مطبوع",pdf:"نسخة PDF رقمية",noRes:"لا توجد قصص في هذا القسم بعد — مغامرات جديدة قيد الكتابة.",ages:"العمر",
+ageL:"العمر المناسب",fmtL:"الأشكال المتوفرة",incL:"ماذا يتضمن",timeL:"التجهيز والتوصيل",time:"المطبوع: حوالي ٥–٧ أيام عمل، ثم ١–٢ يوم توصيل داخل الأردن (٣ دنانير داخل عمّان، ٥ خارج عمّان). PDF: يُرسل خلال ٢–٣ أيام عمل.",timeNote:"المدة تقديرية — تأكدي منها مع المطبعة.",pagesL:"الصفحات",personalize:"خصّص هذا الكتاب",add:"أضف إلى السلة",added:"تمت الإضافة إلى سلتك",sample:"صفحات نموذجية من كتاب ناي. كتابك يُصنع باسم طفلك وتفاصيله.",
+wiz:["طفلك","القصة","التخصيص","الشكل","المعاينة","المراجعة"],childName:"اسم الطفل الأول",age:"العمر",gender:"الجنس (اختياري)",girl:"بنت",boy:"ولد",skip:"أفضّل عدم التحديد",bookLang:"لغة الكتاب",ded:"رسالة الإهداء (اختياري)",dedH:"تُطبع في صفحة الإهداء. حتى ٢٢٠ حرفًا.",next:"متابعة",back:"رجوع",
+nameErr:"يرجى إدخال اسم الطفل (أحرف فقط، حتى ٢٠ حرفًا).",ageErr:"يرجى اختيار العمر.",pickStory:"اختر قصة طفلك",photo:"صورة الطفل",photoH:"JPG أو PNG حتى ٨ ميغابايت. الأفضل صورة واضحة للوجه بإضاءة جيدة. تُستخدم لصنع هذا الكتاب فقط.",photoBtn:"اختر صورة",photoRm:"إزالة",consent:"أنا والد/والدة الطفل أو وليّه القانوني، وأوافق على استخدام الصورة لصنع هذا الطلب فقط كما هو موضّح في سياسة الخصوصية.",consentErr:"يرجى تأكيد موافقة وليّ الأمر لرفع الصورة.",mkt:"أوافق على مشاركة كتاب طفلي في التسويق (اختياري — غير مفعّل افتراضيًا).",noAppearance:"هذه القصة لا تتيح خيارات لشكل الشخصية حاليًا.",
+fmtT:"اختر الشكل",giftT:"اجعلها هدية 🎁",giftD:"تغليف يدوي بورق كحلي فاخر مع شريطة ساتان ذهبية وبطاقة نجمة صغيرة — جاهزة للإهداء مباشرة.",giftL:"أضف تغليف الهدية",giftMsg:"رسالة بطاقة الهدية (اختياري)",giftMsgH:"تُكتب على بطاقة صغيرة تحت الشريطة. حتى ١٥٠ حرفًا.",giftPdf:"تغليف الهدية متاح للكتب المطبوعة.",giftRow:"تغليف الهدية",giftTag:"مغلّف كهدية",giftNo:"لا",printedD:"طباعة فاخرة، ٢٠ صفحة، توصيل داخل الأردن.",pdfD:"ملف PDF عالي الدقة يُرسل إلى بريدك.",
+prevHead:"المعاينة",prevIll:"معاينة توضيحية",prevIllP:"هذه صفحات نموذجية من هذه القصة مع اسم طفلك. يُجهّز فريقنا كتابك النهائي بعد الطلب ونرسله لك للموافقة قبل الطباعة.",dedPrev:"إهداؤك",
+review:"راجع طلبك",edit:"تعديل",story:"القصة",format:"الشكل",photoL:"الصورة",yes:"تم الرفع",no:"لم تُضف",price:"السعر",delivery:"التوصيل",deliveryV:"يُحسب عند الدفع",addOrder:"أضف إلى السلة",
+cartT:"سلتك",empty:"سلتك فارغة.",browse:"اكتشف قصصنا",sub:"المجموع الفرعي",ship:"التوصيل",total:"الإجمالي",checkout:"إتمام الطلب",remove:"حذف",qty:"الكمية",forHero:"البطل",
+coT:"إتمام الطلب",cust:"بياناتك",fullName:"الاسم الكامل",phone:"رقم الموبايل",phoneH:"رقم أردني، مثل 079 123 4567",phoneErr:"أدخل رقم موبايل أردني صحيح (077 أو 078 أو 079).",emailErr:"أدخل بريدًا إلكترونيًا صحيحًا.",nameErr2:"يرجى إدخال الاسم الكامل.",addr:"عنوان التوصيل",city:"المدينة",area:"المنطقة",street:"الشارع، البناية، الطابق",streetErr:"يرجى إضافة الشارع والبناية.",pay:"الدفع",cod:"الدفع عند الاستلام",codD:"للكتب المطبوعة داخل الأردن.",online:"الدفع الإلكتروني عبر كليك CliQ",onlineD:"تحويل فوري من أي بنك أو محفظة أردنية.",codNA:"الدفع عند الاستلام للكتب المطبوعة فقط. سلتك فيها نسخة PDF، لذلك يرجى الدفع عن طريق كليك.",cliqHow:"طريقة الدفع عبر كليك",cliqSteps:["افتح تطبيق البنك أو المحفظة واختر CliQ.","حوّل إجمالي الطلب إلى الاسم المستعار (Alias) الخاص بنا أدناه.","اكتب الرقم المرجعي لطلبك في ملاحظة التحويل، ثم أدخل رقم الحوالة هنا (اختياري)."],cliqAlias:"اسم كليك المستعار",cliqName:"اسم الحساب",cliqPending:"سنضيف اسم كليك المستعار هنا قبل الإطلاق.",cliqRef:"رقم حوالة كليك (اختياري)",cliqOk:"سنتأكد من دفعتك عبر كليك ونبدأ بتجهيز كتابك. طلبات PDF تُرسل بعد تأكيد الدفع.",payStatus:"الدفع",payPend:"بانتظار تأكيد كليك",payCod:"الدفع عند الاستلام",place:"تأكيد الطلب",summary:"ملخص الطلب",
+okT:"تم استلام طلبك — شكرًا لك!",okP:"نسخة معاينة: تم التحقق من الطلب لكنه لم يُرسل أو يُحفظ. في المتجر الفعلي سيظهر في لوحة التحكم وستصلك رسالة تأكيد على واتساب أو البريد.",okRef:"الرقم المرجعي",
+aboutT:"قصتنا",aboutQ:"في داخل كل طفل عالم من الخيال. نحوّل هذا الخيال إلى قصة يحملها ويقرؤها ويحتفظ بها للأبد.",aboutP:["بدأت Once Upon U في بيت في عمّان، مع طفلة صغيرة اسمها ناي وأمنية بسيطة: حكاية قبل النوم تكون هي بطلتها.","كل كتاب مصمم ليحتفي بتميّز الطفل وخياله وشخصيته، باسمه وشجاعته ولطفه. نكتب بالعربية والإنجليزية، ونرسم كل صفحة بعناية، ونطبع كتبًا صُنعت لتُحفظ وتُقرأ مرة بعد مرة.","هذا ليس مجرد كتاب. هذه حكاية طفلك."],
+faqT:"أسئلة يطرحها الأهل",faq:[["كيف يعمل التخصيص؟","تخبرنا باسم طفلك وعمره ولغة الكتاب، وتختار القصة وتضيف إهداءً وصورة. يجهّز فريقنا الكتاب وطفلك بطله، ونرسله لك قبل الطباعة."],["كيف أرفع صورة طفلي؟","في الخطوة الثالثة من «اصنع كتابك» اضغط «اختر صورة». الأفضل صورة واضحة للوجه بإضاءة جيدة. تُحفظ الصور بشكل خاص وتُستخدم لطلبك فقط."],["كم يستغرق تجهيز الكتاب؟","الكتاب المطبوع حوالي ٥–٧ أيام عمل، ثم ١–٢ يوم توصيل داخل الأردن (٣ دنانير داخل عمّان، ٥ خارج عمّان). نسخة PDF تُرسل خلال ٢–٣ أيام عمل."],["هل يمكنني طلب كتاب مطبوع؟","نعم، نوصل الكتب المطبوعة لكل محافظات الأردن."],["هل يمكنني الحصول على نسخة PDF؟","نعم، اختر «نسخة PDF رقمية» في خطوة الشكل وسنرسلها بعد الدفع."],["هل يمكنني معاينة الكتاب؟","سترى معاينة توضيحية أثناء الطلب، ويرسل لك فريقنا صفحات طفلك الفعلية للموافقة قبل الطباعة."],["إلى أي دول توصلون؟","حاليًا نوصل الكتب المطبوعة داخل الأردن. السعودية والإمارات ودول الخليج قريبًا. نسخ PDF تُرسل لأي مكان."],["هل يمكنني طلب تعديلات؟","نعم، قبل الطباعة. راسلنا على واتساب مع الرقم المرجعي لطلبك."],["كيف أتابع طلبي؟","ستصلك تحديثات الحالة — مؤكد، قيد التجهيز، تم الشحن، تم التوصيل — ويمكنك متابعة طلباتك من حسابك."]],
+privT:"الخصوصية وصور طفلك",priv:["نجمع فقط ما نحتاجه لصنع كتابك وتوصيله: بيانات التواصل، واسم الطفل الأول، وعمره، ولغة الكتاب، والإهداء، وصورة اختيارية.","تُحفظ الصور في تخزين خاص، وليس على روابط عامة، ولا يفتحها إلا فريق الإنتاج.","تُستخدم الصور لصنع طلبك فقط. لا نستخدم صور الأطفال في التسويق دون إذن صريح من الأهل، ولا نستخدمها أبدًا لتدريب الذكاء الاصطناعي.","تُحذف الصور تلقائيًا بعد التوصيل (٦٠ يومًا افتراضيًا، قابلة للتعديل)، ويمكنك طلب حذفها قبل ذلك في أي وقت.","يمكنك طلب نسخة من بياناتك أو حذفها بالتواصل معنا."],privNote:"مسودة سياسة للمراجعة — يُنصح بمراجعتها قانونيًا قبل الإطلاق.",
+contT:"تواصل معنا",contP:"يسعدنا أن نساعدك في صنع حكاية تبقى للأبد.",contMissing:"ستظهر بيانات التواصل (واتساب، البريد، الهاتف) هنا بعد إضافتها في الإعدادات.",
+foot:{tag:"قصتك. سحرك.",shop:"المتجر",help:"المساعدة",co:"الشركة",privacy:"الخصوصية",rights:"جميع الحقوق محفوظة.",made:"صُنع بحب في عمّان، الأردن."}}};
+
+/* ===== state ===== */
+let L="en";try{L=localStorage.getItem("ouu-lang")||"en"}catch(e){}
+let cart=[];try{cart=JSON.parse(localStorage.getItem("ouu-cart")||"[]")}catch(e){}
+const W={step:0,name:"",age:"",gender:"",lang:"",ded:"",slug:PRODUCTS[0].slug,photo:null,photoName:"",consent:false,mkt:false,format:"printed",gift:false,giftMsg:""};
+const flt={q:"",cat:"all",fmt:"all",sort:"f"};
+const $=s=>document.querySelector(s),main=$("#main");
+const t=()=>T[L];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>(L==="ar"?n.toLocaleString("ar-JO")+" د.أ":n.toFixed(2)+" "+SETTINGS.currency);
+const prod=s=>PRODUCTS.find(p=>p.slug===s);
+const priceOf=(p,f)=>p.prices[f]??null;
+const minPrice=p=>{const v=Object.values(p.prices).filter(n=>n!=null);return v.length?Math.min(...v):null};
+const showP=v=>v==null?t().tba:money(v);
+const save=()=>{try{localStorage.setItem("ouu-cart",JSON.stringify(cart.map(i=>({...i,photo:null}))))}catch(e){};$("#cartCount").textContent=cart.reduce((a,i)=>a+i.qty,0)};
+const toast=m=>{const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),2600)};
+const SVG={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>',lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+
+/* ===== views ===== */
+function card(p){const x=t();return `<a class="book-card" href="#book-${p.slug}"><div class="cov"><img src="${p.cover}" alt="${esc(p.title[L])} – cover" loading="lazy" width="900" height="900"></div><div class="body"><div class="tags">${p.isNew?`<span class="tag" style="background:var(--navy);color:var(--gold)">${x.newB}</span>`:""}${p.formats.map(f=>`<span class="tag ${f==="pdf"?"":"g"}">${x[f]}</span>`).join("")}</div><h3>${esc(p.title[L])}</h3><p class="muted" style="font-size:15px;margin:0">${esc(p.short[L])}</p><div style="margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:10px"><span class="muted" style="font-size:14px">${x.ages} ${p.age}</span><span class="price"><small style="font:600 13px var(--bf)">${minPrice(p)==null?"":x.from}</small> ${showP(minPrice(p))}</span></div></div></a>`}
+
+function home(){const x=t(),p=PRODUCTS[0];return `
+<section class="hero band"><div class="stars" id="stars"></div><div class="wrap">
+ <div><p style="color:var(--gold);font-weight:700;margin-bottom:.6em">✦ ${x.heroK}</p><h1>${x.h1}</h1><p class="lead">${x.lead}</p>
+ <div class="cta"><a class="btn gold" href="#create">${x.cta1} ✦</a><a class="btn line" href="#books" style="color:#fff">${x.cta2}</a></div>
+ <ul class="trust">${x.trust.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+ <div class="portal" aria-label="${esc(p.title[L])}" role="img"><div class="glow"></div><div class="book"><div class="pg l"><img src="img/ill-01.webp" alt="" fetchpriority="high" width="346" height="428"></div><div class="pg r"><img src="img/ill-02.webp" alt="" width="346" height="428"></div><div class="cover"><div><img src="img/page-01.webp" alt="" width="900" height="900"></div><div class="back"><img src="img/ill-01.webp" alt="" width="346" height="428"></div></div></div></div>
+</div></section>
+<section class="band paper"><div class="wrap"><div class="sec-head"><h2>${x.feat}</h2><p class="muted">${x.featP}</p></div><div class="grid g3">${PRODUCTS.map(card).join("")}</div></div></section>
+<section class="band night"><div class="wrap"><div class="sec-head"><h2>${x.howT}</h2></div><ol class="grid steps" style="list-style:none;padding:0;margin:0">${x.how.map(h=>`<li class="step"><h3 style="color:var(--gold)">${h[0]}</h3><p class="muted">${h[1]}</p></li>`).join("")}</ol></div></section>
+<section class="band"><div class="wrap split"><div><h2>${x.prevT}</h2><p class="muted">${x.prevP}</p><a class="btn navy" href="#create">${x.prevB} ✦</a></div>
+ <figure style="margin:0"><div class="flip"><div class="pv"><img src="img/page-05.webp" alt="Sample page: Meet Lumi" loading="lazy" width="900" height="900"><img src="img/page-08.webp" alt="Sample page: A little star is lost" loading="lazy" width="900" height="900"></div></div><figcaption class="hint" style="margin-top:8px">${x.sample}</figcaption></figure></div></section>
+<section class="band night" id="stars-name"><div class="wrap cst"><div><h2>${x.cstT}</h2><p class="muted">${x.cstP}</p>
+ <form class="cform" id="cstF"><label for="cstIn" hidden>${x.cstL}</label><input type="text" id="cstIn" maxlength="14" placeholder="${x.cstL}" aria-label="${x.cstL}" value="${esc(W.name||(L==="ar"?"ناي":"Nay"))}" autocomplete="off"><button class="btn gold">${x.cstB} ✦</button></form>
+ <ul class="traits" id="traits" aria-live="polite"></ul><a class="btn line" id="cstGo" href="#create" style="margin-top:18px;color:#fff"></a></div>
+ <div class="sky" id="sky" role="img"></div></div></section>
+<section class="band paper"><div class="wrap"><div class="sec-head"><h2>${x.whyT}</h2></div><div class="why">${x.why.map((w,i)=>`<div>${[SVG.star,SVG.heart,SVG.book,SVG.lock][i]}<h3>${w[0]}</h3><p class="muted" style="margin:0">${w[1]}</p></div>`).join("")}</div></div></section>
+<section class="band night"><div class="wrap"><div class="sec-head"><h2>${x.occT}</h2></div><div class="occ">${x.occ.map(o=>`<a href="#books" data-cat="${o[1]}"><strong>${o[0]}</strong><span class="muted">${o[2]}</span></a>`).join("")}</div></div></section>
+<section class="band"><div class="wrap split"><div><h2>${x.spotT}</h2><ul style="padding-inline-start:1.2em">${x.spot.map(s=>`<li style="margin-bottom:6px">${s}</li>`).join("")}</ul><a class="btn gold" href="#book-${p.slug}">${x.view}</a></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">${[14,15,16,17].map(n=>`<img src="img/page-${n}-s.webp" alt="" loading="lazy" width="360" height="360" style="border-radius:12px">`).join("")}</div></div></section>
+<section class="band paper"><div class="wrap" style="max-width:720px;text-align:center"><h2>${x.revT}</h2><p class="muted">${x.revP}</p></div></section>
+<section class="band night"><div class="wrap" style="max-width:720px"><h2>${x.newsT}</h2><p class="muted">${x.newsP}</p><form class="news" id="newsF" novalidate><label class="sr" for="nEmail" hidden>${x.email}</label><input type="email" id="nEmail" placeholder="${x.email}" aria-label="${x.email}" autocomplete="email"><button class="btn gold">${x.newsB}</button></form><div class="err" id="nErr" style="color:#ffb4ab"></div></div></section>`}
+
+function books(){const x=t();let list=PRODUCTS.filter(p=>(flt.cat==="all"||p.cats.includes(flt.cat))&&(flt.fmt==="all"||p.formats.includes(flt.fmt))&&(!flt.q||(p.title.en+p.title.ar+p.short.en+p.short.ar).toLowerCase().includes(flt.q.toLowerCase())));
+ const lo=p=>minPrice(p)??1e9;if(flt.sort==="l")list.sort((a,b)=>lo(a)-lo(b));if(flt.sort==="h")list.sort((a,b)=>lo(b)-lo(a));
+ return `<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">${x.nav.home}</a> › ${x.nav.books}</nav><h1 style="font-size:clamp(30px,4vw,46px)">${x.booksT}</h1><p class="muted">${x.booksP}</p>
+ <div class="chips" role="group" aria-label="Categories" style="margin:18px 0">${[{id:"all",en:x.all,ar:x.all},...CATS].map(c=>`<label class="opt"><input type="radio" name="cat" value="${c.id}" ${flt.cat===c.id?"checked":""}><span>${c[L]}</span></label>`).join("")}</div>
+ <div class="row2" style="grid-template-columns:2fr 1fr 1fr;margin-bottom:22px"><div><label class="f" for="q">${x.search}</label><input type="text" id="q" value="${esc(flt.q)}" placeholder="${x.search}…"></div><div><label class="f" for="ff">${x.fmt}</label><select id="ff"><option value="all">${x.anyF}</option><option value="printed" ${flt.fmt==="printed"?"selected":""}>${x.printed}</option><option value="pdf" ${flt.fmt==="pdf"?"selected":""}>${x.pdf}</option></select></div><div><label class="f" for="so">${x.sort}</label><select id="so"><option value="f">${x.sortF}</option><option value="l" ${flt.sort==="l"?"selected":""}>${x.sortL}</option><option value="h" ${flt.sort==="h"?"selected":""}>${x.sortH}</option></select></div></div>
+ <div id="res" class="grid g3" aria-live="polite">${list.length?list.map(card).join(""):`<p class="empty muted" style="grid-column:1/-1">${x.noRes}</p>`}</div></div></section>`}
+
+function product(slug){const p=prod(slug),x=t();if(!p)return home();
+ const ld={"@context":"https://schema.org","@type":"Product",name:p.title.en,description:p.short.en,image:p.cover,brand:{"@type":"Brand",name:"Once Upon U"},offers:p.formats.filter(f=>priceOf(p,f)!=null).map(f=>({"@type":"Offer",priceCurrency:"JOD",price:p.prices[f],name:f})),inLanguage:["ar","en"],audience:{"@type":"PeopleAudience",suggestedMinAge:+p.age.split("–")[0],suggestedMaxAge:+p.age.split("–")[1]}};
+ const other=L==="ar"?"en":"ar",tba=minPrice(p)==null,rat=p.ratio||"1";
+ return `<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">${x.nav.home}</a> › <a href="#books">${x.nav.books}</a> › ${esc(p.title[L])}</nav>
+ <div class="phero"><div class="pcover"><img src="${p.cover}" alt="${esc(p.title[L])} – cover" width="900" height="900" fetchpriority="high"></div>
+ <div><div class="tags">${p.isNew?`<span class="tag" style="background:var(--navy);color:var(--gold)">${x.newB}</span>`:""}<span class="tag g">${x.ageBadge} ${p.age}</span><span class="tag">${x.langsV}</span>${p.formats.map(f=>`<span class="tag">${x[f]}</span>`).join("")}</div>
+ <h1 style="font-size:clamp(32px,4vw,48px);margin-top:12px">${esc(p.title[L])}</h1><p class="alt-t" lang="${other}" dir="${other==="ar"?"rtl":"ltr"}">${esc(p.title[other])}</p>
+ <p style="font-size:18px">${esc(p.short[L])}</p>
+ ${p.formats.length>1?`<fieldset style="border:0;padding:0;margin:18px 0"><legend class="f" style="font-weight:700;margin-bottom:8px">${x.fmt}</legend><div class="fmt">${p.formats.map(f=>`<label class="opt"><input type="radio" name="pf" value="${f}" ${W.format===f?"checked":""}><span><b>${x[f]}</b><span class="price" style="font-size:18px">${showP(priceOf(p,f))}</span></span></label>`).join("")}</div></fieldset>`:`<p class="price" style="font-size:24px;margin:14px 0 4px">${showP(minPrice(p))}</p>${p.digital?`<p class="hint">${x.digitalOnly}</p>`:""}`}
+ <div class="cta"><a class="btn gold" href="#create" data-start="${p.slug}">${x.personalize} ✦</a><button type="button" class="btn line" data-look>${x.pagesT}</button></div>
+ <p class="hint" style="margin-top:10px">${tba?x.tbaNote:(L==="ar"?"يُضاف الكتاب إلى السلة بعد إدخال اسم البطل.":"The book is added to your cart once you've told us your hero's name.")}</p></div></div></div></section>
+ <section class="band paper"><div class="wrap split" style="align-items:start"><div><h2>${x.introT}</h2><p style="font-size:17.5px">${esc(p.long[L])}</p>
+ <dl class="facts"><dt>${x.ageL}</dt><dd>${p.age}</dd><dt>${x.pagesL}</dt><dd>${p.pages}</dd><dt>${x.langsL}</dt><dd>${x.langsV}</dd><dt>${x.fmtL}</dt><dd>${p.formats.map(f=>x[f]).join(" · ")}</dd><dt>${x.timeL}</dt><dd>${p.digital?(L==="ar"?"تُرسل نسخة PDF على الإيميل خلال ٢–٣ أيام عمل بعد تأكيد الدفع.":"Your PDF is emailed within 2–3 working days after payment is confirmed."):x.time}<br><span class="hint">${x.timeNote}</span></dd></dl></div>
+ <div><h2>${x.hiT}</h2><ul class="hl">${(p.values?p.values[L]:[]).map(v=>`<li>${SVG.star}<span>${v}</span></li>`).join("")}</ul>
+ <h3 style="margin-top:26px">${x.incL}</h3><ul class="inc">${p.inc[L].map(s=>`<li>${s}</li>`).join("")}</ul></div></div></section>
+ <section class="band" id="look"><div class="wrap"><h2>${x.pagesT}</h2><div class="gallery ${rat!=="1"?"tall":""}" id="gal" tabindex="0" aria-label="Sample pages">${p.gallery.map((g,n)=>`<figure><img src="${g.src}" alt="${esc(p.title[L])} – ${g.cap?esc(g.cap[L]):"page "+(n+1)}" loading="lazy" width="900" height="900" style="aspect-ratio:${rat}"><figcaption>${n+1} · ${g.cap?esc(g.cap[L]):""}</figcaption></figure>`).join("")}</div>
+ <div class="gnav"><button class="icon-btn" data-g="-1" aria-label="Previous page">‹</button><button class="icon-btn" data-g="1" aria-label="Next page">›</button></div><p class="hint" style="margin-top:8px">${esc(p.sample[L])}</p></div></section>
+ <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,"\\u003c")}<\/script>`}
+
+function wizard(){const x=t(),p=prod(W.slug),s=W.step;if(!p.formats.includes(W.format))W.format=p.formats[0];
+ const j=`<ol class="journey" aria-label="Progress">${x.wiz.map((n,i)=>`<li class="${i<s?"done":i===s?"on":""}" ${i===s?'aria-current="step"':""}>${n}</li>`).join("")}</ol>`;
+ let b="";
+ if(s===0)b=`<h2>${x.wiz[0]}</h2><label class="f" for="wName">${x.childName} *</label><input type="text" id="wName" value="${esc(W.name)}" maxlength="20" autocomplete="off"><div class="err" id="eName"></div>
+ <div class="row2"><div><label class="f" for="wAge">${x.age} *</label><select id="wAge"><option value="">—</option>${[1,2,3,4,5,6,7,8,9,10,11,12].map(a=>`<option ${W.age==a?"selected":""}>${a}</option>`).join("")}</select><div class="err" id="eAge"></div></div>
+ <div><label class="f" for="wLang">${x.bookLang}</label><select id="wLang"><option value="ar" ${(W.lang||L)==="ar"?"selected":""}>العربية</option><option value="en" ${(W.lang||L)==="en"?"selected":""}>English</option><option value="both" ${W.lang==="both"?"selected":""}>${L==="ar"?"ثنائي اللغة":"Bilingual"}</option></select></div></div>
+ <fieldset style="border:0;padding:0;margin:14px 0 0"><legend class="f" style="font-weight:700">${x.gender}</legend><div class="chips">${[["girl",x.girl],["boy",x.boy],["",x.skip]].map(g=>`<label class="opt"><input type="radio" name="wG" value="${g[0]}" ${W.gender===g[0]?"checked":""}><span>${g[1]}</span></label>`).join("")}</div></fieldset>
+ <label class="f" for="wDed">${x.ded}</label><textarea id="wDed" maxlength="220">${esc(W.ded)}</textarea><p class="hint">${x.dedH}</p>`;
+ if(s===1)b=`<h2>${x.pickStory}</h2><div class="pick">${PRODUCTS.map(q=>`<label class="opt"><input type="radio" name="wS" value="${q.slug}" ${W.slug===q.slug?"checked":""}><span style="padding:10px"><img src="${q.cover}" alt="" width="900" height="900" style="border-radius:10px;aspect-ratio:1;object-fit:cover"><b style="margin-top:8px">${esc(q.title[L])}</b><span class="hint">${esc(q.short[L])}</span></span></label>`).join("")}</div>`;
+ if(s===2)b=`<h2>${x.wiz[2]}</h2>${p.genderReq?`<fieldset style="border:0;padding:0;margin:0 0 16px"><legend class="f" style="font-weight:700">${x.charGender} *</legend><div class="chips">${[["boy",x.boy],["girl",x.girl]].map(g=>`<label class="opt"><input type="radio" name="wG2" value="${g[0]}" ${W.gender===g[0]?"checked":""}><span>${g[1]}</span></label>`).join("")}</div><p class="hint" style="margin:6px 0 0">${x.charGenderH}</p><div class="err" id="eG2"></div></fieldset>`:""}<label class="f">${x.photo}</label><div class="upl">${W.photo?`<img src="${W.photo}" alt="Your uploaded photo preview">`:""}<div><input type="file" id="wPhoto" accept="image/jpeg,image/png" hidden><button type="button" class="btn line" id="pickPhoto">${x.photoBtn}</button> ${W.photo?`<button type="button" class="btn line" id="rmPhoto">${x.photoRm}</button>`:""}<p class="hint" style="margin:8px 0 0">${x.photoH}</p></div></div><div class="err" id="ePhoto"></div>
+ <label class="check"><input type="checkbox" id="wCons" ${W.consent?"checked":""}><span>${x.consent} <a href="#privacy">${x.foot.privacy}</a></span></label>
+ <label class="check"><input type="checkbox" id="wMkt" ${W.mkt?"checked":""}><span class="hint">${x.mkt}</span></label>
+ <p class="note">${x.noAppearance}</p>`;
+ if(s===3)b=`<h2>${x.fmtT}</h2><div class="pick">${p.formats.map(f=>`<label class="opt"><input type="radio" name="wF" value="${f}" ${W.format===f?"checked":""}><span style="padding:16px"><b>${x[f]}</b><span class="hint">${f==="printed"?x.printedD:x.pdfD}</span><span class="price" style="margin-top:6px">${showP(priceOf(p,f))}</span></span></label>`).join("")}</div>${p.digital?`<p class="hint" style="margin-top:10px">${x.digitalOnly}</p>`:""}
+ ${W.format==="printed"?`<div class="giftbox"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="108" rx="44" ry="6" fill="#0B1640" opacity=".15"/><rect x="18" y="46" width="84" height="60" rx="6" fill="#0B1640"/><rect x="12" y="34" width="96" height="18" rx="5" fill="#1a2766"/><rect x="53" y="34" width="14" height="72" fill="#FFD166"/><rect x="12" y="40" width="96" height="8" fill="#FFD166" opacity=".0"/><path d="M60 34c-14-20-34-14-26-2 4 6 16 4 26 2zM60 34c14-20 34-14 26-2-4 6-16 4-26 2z" fill="#FFD166" stroke="#e9b640" stroke-width="2"/><circle cx="60" cy="34" r="6" fill="#e9b640"/><g fill="#FFD166" opacity=".7"><circle cx="32" cy="66" r="2"/><circle cx="86" cy="80" r="2"/><circle cx="36" cy="92" r="1.6"/><circle cx="84" cy="60" r="1.6"/></g><path d="M67 60l20 14" stroke="#FFD166" stroke-width="1.5"/><polygon points="92,70 95,77 103,78 97,83 99,91 92,87 85,91 87,83 81,78 89,77" fill="#FFF7E6" stroke="#e9b640" stroke-width="1.5"/></svg><div><h3 style="margin:0 0 4px">${x.giftT}</h3><p class="hint" style="margin:0">${x.giftD}</p>
+ <label class="check"><input type="checkbox" id="wGift" ${W.gift?"checked":""}><span>${x.giftL} <span class="price" style="font-size:16px">+${money(SETTINGS.giftWrap)}</span></span></label>
+ <div id="giftMsgBox" ${W.gift?"":"hidden"}><label class="f" for="wGiftMsg">${x.giftMsg}</label><textarea id="wGiftMsg" maxlength="150" style="min-height:70px">${esc(W.giftMsg)}</textarea><p class="hint" style="margin:4px 0 0">${x.giftMsgH}</p></div></div></div>`:`<p class="hint" style="margin-top:14px">🎁 ${x.giftPdf}</p>`}`;
+ if(s===4)b=`<h2>${x.prevHead}</h2><p><span class="badge">${x.prevIll}</span></p><p class="hint">${x.prevIllP}</p>
+ <div class="flip"><span class="name-tag">${esc(W.name)}</span><div class="pv">${p.preview.map(u=>`<img src="${u}" alt="Sample page" width="900" height="900" style="aspect-ratio:${p.ratio||"1"}">`).join("")}</div></div>
+ ${p.tpl?(()=>{const g=W.gender==="girl"?"f":"m",bl=W.lang||L,langs=bl==="both"?["ar","en"]:[bl];return `<div class="ptxt"><span class="badge" style="background:#e5f6ea;color:#14532d">${x.txtPrev}</span>${langs.map(lg=>`<div lang="${lg}" dir="${lg==="ar"?"rtl":"ltr"}" style="margin-top:12px"><p>${esc(p.tpl.ded[lg][g].replaceAll("{n}",W.name))}</p><p class="ln2">${esc(p.tpl.line[lg][g].replaceAll("{n}",W.name))}</p></div>`).join("")}<p class="hint" style="margin:12px 0 0">${x.txtPrevH}</p></div>`})():""}
+ ${W.ded?`<div class="box" style="margin-top:14px;text-align:center;background:var(--cream)"><p class="hint" style="margin:0">${x.dedPrev}</p><p style="font:700 20px var(--hf);margin:4px 0 0">${esc(W.ded)}</p></div>`:""}`;
+ if(s===5){const gw=W.format==="printed"&&W.gift,bp=priceOf(p,W.format),pr=bp==null?null:bp+(gw?SETTINGS.giftWrap:0);b=`<h2>${x.review}</h2><dl class="sum">
+ ${[[x.childName,esc(W.name),0],[x.age,esc(W.age),0],[x.bookLang,{ar:"العربية",en:"English",both:L==="ar"?"ثنائي اللغة":"Bilingual"}[W.lang||L],0],[x.ded,esc(W.ded)||"—",0],[x.story,esc(p.title[L]),1],[x.photoL,W.photo?x.yes:x.no,2],[x.format,x[W.format],3],...(W.format==="printed"?[[x.giftRow,gw?`${x.giftTag} (+${money(SETTINGS.giftWrap)})${W.giftMsg?`<br><span class="hint">“${esc(W.giftMsg)}”</span>`:""}`:x.giftNo,3]]:[]),[x.price,showP(pr),3],...(p.genderReq?[[x.charGender,W.gender==="girl"?x.girl:x.boy,2]]:[]),[x.delivery,W.format==="printed"?x.deliveryV+` (${money(SHIP.amman)}–${money(SHIP.other)})`:"Email",-1]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd><dd>${r[2]>=0?`<button type="button" data-go="${r[2]}">${x.edit}</button>`:""}</dd>`).join("")}</dl>`}
+ const nextL=s===5?x.addOrder:x.next;const tbaReq=s===5&&priceOf(p,W.format)==null;
+ return `<section class="band"><div class="wrap"><h1 style="font-size:clamp(28px,3.6vw,42px);text-align:center">${x.nav.create}</h1>${j}<form class="panel" id="wiz" novalidate>${b}<div class="wnav">${s>0?`<button type="button" class="btn line" id="wBack">${x.back}</button>`:"<span></span>"}${tbaReq?`<a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent(x.reqMsg+p.title[L]+" ("+x[W.format]+")")}">${x.reqWa} ✆</a>`:`<button class="btn gold">${nextL} ✦</button>`}</div></form></div></section>`}
+
+function totals(){const sub=cart.reduce((a,i)=>a+i.price*i.qty,0);const printed=cart.some(i=>i.format==="printed");return{sub,printed}}
+function cartV(){const x=t();if(!cart.length)return `<section class="band"><div class="wrap empty"><h1 style="font-size:36px">${x.cartT}</h1><p class="muted">${x.empty}</p><a class="btn gold" href="#books">${x.browse}</a></div></section>`;
+ const {sub}=totals();
+ return `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,44px)">${x.cartT}</h1><div class="two"><div class="box"><table><tbody>${cart.map((i,k)=>{const p=prod(i.slug);return `<tr><td style="width:84px"><img src="${p.cover}" alt="" width="80" height="80" style="border-radius:8px"></td><td><b>${esc(p.title[L])}</b><div class="hint">${x.forHero}: ${esc(i.name)} · ${x[i.format]}</div>${i.format==="printed"?`<label class="gtog"><input type="checkbox" data-gift="${k}" ${i.gift?"checked":""}><span>🎁 ${x.giftL} (+${money(SETTINGS.giftWrap)})</span></label>`:""}<div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="${x.qty} −">−</button><span aria-label="${x.qty}">${i.qty}</span><button type="button" data-q="${k}" data-d="1" aria-label="${x.qty} +">+</button></span><button type="button" class="icon-btn" data-rm="${k}">${x.remove}</button></div></td><td class="num price" style="font-size:17px">${money(i.price*i.qty)}</td></tr>`}).join("")}</tbody></table></div>
+ <div class="box"><dl class="sum" style="grid-template-columns:1fr auto"><dt>${x.sub}</dt><dd class="num">${money(sub)}</dd><dt>${x.ship}</dt><dd class="num hint">${x.deliveryV}</dd></dl><a class="btn gold" href="#checkout" style="width:100%;margin-top:18px">${x.checkout}</a></div></div></div></section>`}
+
+function checkout(){const x=t();if(!cart.length)return cartV();const {sub,printed}=totals();const allPrinted=cart.every(i=>i.format==="printed");
+ const ship=printed?SHIP.amman:0;
+ return `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,44px)">${x.coT}</h1><form class="two" id="co" novalidate><div class="box">
+ <h2 style="font-size:24px">${x.cust}</h2><label class="f" for="cName">${x.fullName} *</label><input type="text" id="cName" autocomplete="name"><div class="err" id="ecName"></div>
+ <div class="row2"><div><label class="f" for="cPhone">${x.phone} *</label><input type="tel" id="cPhone" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" dir="ltr"><div class="hint">${x.phoneH}</div><div class="err" id="ecPhone"></div></div><div><label class="f" for="cEmail">${x.email} ${printed?"":"*"}</label><input type="email" id="cEmail" autocomplete="email" dir="ltr"><div class="err" id="ecEmail"></div></div></div>
+ ${printed?`<h2 style="font-size:24px;margin-top:22px">${x.addr}</h2><div class="row2"><div><label class="f" for="cCity">${x.city}</label><select id="cCity">${Object.entries(CITIES).map(([k,c])=>`<option value="${k}">${c[L]}</option>`).join("")}</select></div><div><label class="f" for="cArea">${x.area}</label><select id="cArea"></select></div></div><label class="f" for="cStreet">${x.street} *</label><input type="text" id="cStreet" autocomplete="street-address"><div class="err" id="ecStreet"></div>`:""}
+ <h2 style="font-size:24px;margin-top:22px">${x.pay}</h2>
+ ${allPrinted&&SETTINGS.codPrinted?`<label class="opt" style="display:block;margin-bottom:10px"><input type="radio" name="pay" value="cod" checked><span><b>${x.cod}</b><span class="hint">${x.codD}</span></span></label>`:`<p class="note">${x.codNA}</p>`}
+ <label class="opt" style="display:block"><input type="radio" name="pay" value="cliq" ${allPrinted&&SETTINGS.codPrinted?"":"checked"}><span><b>${x.online}</b><span class="hint">${x.onlineD}</span></span></label>
+ <div id="cliqBox" class="box" style="margin-top:12px;background:var(--cream)" ${allPrinted&&SETTINGS.codPrinted?"hidden":""}><h3>${x.cliqHow}</h3><ol style="padding-inline-start:1.2em;margin:0 0 10px">${x.cliqSteps.map(c=>`<li>${c}</li>`).join("")}</ol>
+ ${SETTINGS.cliqAlias?`<dl class="sum" style="grid-template-columns:auto 1fr"><dt>${x.cliqAlias}</dt><dd dir="ltr"><b>${esc(SETTINGS.cliqAlias)}</b></dd>${SETTINGS.cliqName?`<dt>${x.cliqName}</dt><dd>${esc(SETTINGS.cliqName)}</dd>`:""}</dl>`:`<p class="note">${x.cliqPending}</p>`}
+ <label class="f" for="cRef">${x.cliqRef}</label><input type="text" id="cRef" dir="ltr" maxlength="40"></div></div>
+ <div class="box"><h2 style="font-size:22px">${x.summary}</h2><dl class="sum" style="grid-template-columns:1fr auto">${cart.map(i=>`<dt style="font-weight:600">${esc(prod(i.slug).title[L])} × ${i.qty}<div class="hint">${esc(i.name)} · ${x[i.format]}</div>${i.gift?`<span class="gtag">🎁 ${x.giftTag} +${money(SETTINGS.giftWrap)}</span>`:""}</dt><dd class="num">${money(i.price*i.qty)}</dd>`).join("")}<dt>${x.ship}</dt><dd class="num" id="shipV">${printed?money(ship):"—"}</dd><dt style="font-size:19px">${x.total}</dt><dd class="num price" id="totV">${money(sub+ship)}</dd></dl>
+ <button class="btn gold" style="width:100%;margin-top:18px">${x.place}</button></div></form></div></section>`}
+
+function done(ref,pay){const x=t();return `<section class="band"><div class="wrap panel" style="text-align:center"><img src="img/logo-emblem.webp" alt="" width="260" height="167" style="margin:0 auto 10px;width:200px;height:auto"><h1 style="font-size:36px">${x.okT}</h1><p>${x.okRef}: <b dir="ltr">${ref}</b></p><p>${x.payStatus}: <b>${pay==="cod"?x.payCod:x.payPend}</b></p>${pay==="cliq"?`<p class="hint">${x.cliqOk}</p>`:""}<p class="note">${x.okP}</p><a class="btn gold" href="#home">${x.nav.home}</a></div></section>`}
+function about(){const x=t();return `<section class="band night"><div class="wrap split"><div><h1 style="font-size:clamp(32px,4.4vw,50px)">${x.aboutT}</h1><p style="font:700 clamp(20px,2.2vw,26px)/1.35 var(--hf);color:var(--gold)">“${x.aboutQ}”</p></div><img src="img/logo.webp" alt="Once Upon U logo" width="720" height="477" style="background:var(--cream);border-radius:20px;padding:16px"></div></section><section class="band paper"><div class="wrap" style="max-width:720px">${x.aboutP.map(p=>`<p style="font-size:18px">${p}</p>`).join("")}<a class="btn gold" href="#create">${x.cta1}</a></div></section>`}
+function faq(){const x=t();return `<section class="band"><div class="wrap" style="max-width:820px"><h1 style="font-size:clamp(30px,4vw,44px)">${x.faqT}</h1>${x.faq.map(q=>`<details><summary>${q[0]}</summary><p class="muted" style="margin:10px 0 0">${q[1]}</p></details>`).join("")}</div></section>`}
+function privacy(){const x=t();return `<section class="band"><div class="wrap" style="max-width:780px"><h1 style="font-size:clamp(30px,4vw,44px)">${x.privT}</h1><p class="note">${x.privNote}</p><ul>${x.priv.map(p=>`<li style="margin-bottom:10px">${p}</li>`).join("")}</ul></div></section>`}
+function contact(){const x=t(),S=SETTINGS,ar=L==="ar";const row=(ic,lab,val,href)=>`<a class="box" href="${href}" style="display:flex;gap:14px;align-items:center;text-decoration:none;margin-bottom:12px"><span style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;flex:none">${ic}</span><span><b>${lab}</b><br><span dir="ltr" style="overflow-wrap:anywhere">${esc(val)}</span></span></a>`;
+ return `<section class="band"><div class="wrap" style="max-width:720px"><h1 style="font-size:clamp(30px,4vw,44px)">${x.contT}</h1><p class="muted">${x.contP}</p>
+ ${S.whatsapp?row("✆",ar?"واتساب":"WhatsApp",S.phone,`https://wa.me/${S.whatsapp}`):""}${S.phone?row("☎",ar?"اتصال":"Call us",S.phone,`tel:+962${S.phone.slice(1)}`):""}${S.email?row("✉",ar?"البريد الإلكتروني":"Email",S.email,`mailto:${S.email}`):""}</div></section>`}
+
+/* ===== router ===== */
+const META={home:["Once Upon U | Personalized Children's Books in Jordan","Personalized children's storybooks where your child is the hero. Arabic & English, printed or PDF, made in Jordan."],books:["Personalized Storybooks for Kids | Once Upon U","Browse custom storybooks for kids by theme and format — adventures, bedtime, values and birthday stories."],create:["Create Your Personalized Book | Once Upon U","Create a personalized children's story in minutes: add your child's name, photo and dedication."],about:["Our Story | Once Upon U","How Once Upon U began in Amman, and why every book celebrates your child's imagination."],faq:["FAQ | Once Upon U","Answers about personalization, photos, delivery in Jordan, PDFs and order tracking."],privacy:["Privacy & Children's Photos | Once Upon U","How we protect your child's name and photos: private storage, no marketing use without permission, no AI training."],contact:["Contact | Once Upon U","Get in touch with Once Upon U about your personalized storybook."],cart:["Your Cart | Once Upon U","Review the personalized storybooks in your cart."],checkout:["Checkout | Once Upon U","Complete your order with delivery across Jordan."]};
+function route(){const h=(location.hash||"#home").slice(1)||"home";let v=h,html;
+ if(h.startsWith("book-")){html=product(h.slice(5));v="books";const p=prod(h.slice(5));if(p){document.title=p.seo?p.seo[L].t:`${p.title[L]} | Once Upon U`;document.querySelector("meta[name=description]").content=p.seo?p.seo[L].d:p.short[L]}}
+ else{html=({home,books,create:wizard,cart:cartV,checkout,about,faq,privacy,contact}[h]||home)();const m=META[h]||META.home;document.title=m[0];document.querySelector('meta[name=description]').content=m[1]}
+ main.innerHTML=html;renderNav(v);bind(h);if(h!=="home")main.focus({preventScroll:true});window.scrollTo(0,0)}
+function megaHTML(){const x=t(),ar=L==="ar",p=PRODUCTS[0];const ic={adventures:"✦",educational:"✎",values:"♥",birthday:"✿",bedtime:"☾",occasions:"❋"};
+ const cd={adventures:["Magical journeys starring your child","رحلات سحرية بطلها طفلك"],educational:["Learn something new along the way","تعلّم شيئًا جديدًا خلال المغامرة"],values:["Courage, kindness and honesty","الشجاعة واللطف والصدق"],birthday:["A gift with their name on every page","هدية باسمه في كل صفحة"],bedtime:["Calm stories for sleepy nights","قصص هادئة لليالي النوم"],occasions:["Eid, new sibling, first day of school","العيد، مولود جديد، أول يوم مدرسة"]};
+ const lk=(href,icn,b,sm,attr="")=>`<a class="lk" href="${href}" ${attr}><span class="ic" aria-hidden="true">${icn}</span><span><b>${b}</b><small>${sm}</small></span></a>`;
+ return `<div class="in"><div><h4>${ar?"تصفّح حسب الموضوع":"Shop by theme"}</h4>${CATS.map(c=>lk("#books",ic[c.id],c[L],cd[c.id][ar?1:0],`data-mcat="${c.id}"`)).join("")}</div>
+ <div><h4>${ar?"الأشكال":"Formats"}</h4>${lk("#books","▤",x.printed,ar?"طباعة فاخرة وتوصيل داخل الأردن":"Premium print, delivered in Jordan",'data-mfmt="printed"')}${lk("#books","⇩",x.pdf,ar?"نسخة عالية الدقة على الإيميل":"High-resolution, emailed to you",'data-mfmt="pdf"')}
+ <h4 style="margin-top:18px">${ar?"حسب العمر":"By age"}</h4>${lk("#books","3+",ar?"٣–٥ سنوات":"Ages 3–5",ar?"قصص قصيرة بصور كبيرة":"Short stories, big pictures",'data-mcat="all"')}${lk("#books","6+",ar?"٦–٨ سنوات":"Ages 6–8",ar?"مغامرات أطول وقيم أعمق":"Longer adventures, deeper values",'data-mcat="all"')}</div>
+ <div><h4>${ar?"المساعدة":"Help"}</h4>${lk("#faq","?",x.nav.faq,ar?"التخصيص، التوصيل، المعاينة":"Personalization, delivery, previews")}${lk("#privacy","🔒",x.foot.privacy,ar?"كيف نحمي صور طفلك":"How we protect your child's photos")}${lk("#contact","✆",x.nav.contact,SETTINGS.phone)}
+ <h4 style="margin-top:18px">${ar?"التوصيل":"Delivery"}</h4><p class="hint" style="margin:0">${ar?`داخل عمّان ${money(SHIP.amman)} · خارج عمّان ${money(SHIP.other)}`:`Amman ${money(SHIP.amman)} · Outside Amman ${money(SHIP.other)}`}</p></div>
+ <div><h4>${ar?"القصة المميزة":"Featured story"}</h4><a class="feat" href="#book-${p.slug}"><img src="img/ill-02.webp" alt="" loading="lazy" width="346" height="428"><div><b>${esc(p.title[L])}</b><span>${minPrice(p)==null?"":x.from} ${showP(minPrice(p))}</span></div></a><a class="btn gold cta2" href="#create">${x.cta1} ✦</a></div></div>`}
+function setMega(o){const m=$("#mega"),tg=$("#megaT");if(!tg)return;if(o&&m.hidden)megaAt=Date.now();m.hidden=!o;tg.setAttribute("aria-expanded",o);$("#scrim").hidden=!o||matchMedia("(max-width:880px)").matches}
+function renderNav(v){const x=t();const mg=$("#mega");if(mg&&mg.parentElement.id==="links")$("header").appendChild(mg);const caret='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ $("#links").innerHTML=Object.entries(x.nav).map(([k,n])=>k==="books"?`<button type="button" class="megaT ${v==="books"?"cur":""}" id="megaT" aria-expanded="false" aria-controls="mega">${n}${caret}</button>`:`<a href="#${k}" ${k===v?'aria-current="page"':""}>${n}</a>`).join("");
+ const mob=matchMedia("(max-width:880px)").matches,m=$("#mega");m.innerHTML=megaHTML();if(mob){$("#megaT").after(m)}else{$(".nav").after(m)}setMega(false);bindMega();$("#links").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
+ $("#langBtn").textContent=x.lang;$("#langBtn").lang=L==="en"?"ar":"en";$("#protoBar").textContent=x.proto;$("#menuBtn").setAttribute("aria-label",L==="ar"?"القائمة":"Menu");
+ const f=x.foot;$("#foot").innerHTML=`<div class="wrap cols"><div><div class="logo"><img src="img/logo-wordmark.webp" alt="Once Upon U" width="640" height="141" loading="lazy"></div><p style="color:var(--gold);font:700 18px var(--hf)">${f.tag}</p><p>${f.made}</p></div><div><h3>${f.shop}</h3><a href="#books">${x.nav.books}</a><a href="#create">${x.nav.create}</a><a href="#cart">${x.cartT}</a></div><div><h3>${f.help}</h3><a href="#faq">${x.nav.faq}</a><a href="#contact">${x.nav.contact}</a><a href="#privacy">${f.privacy}</a></div><div><h3>${f.co}</h3><a href="#about">${x.nav.about}</a><a href="mailto:${SETTINGS.email}" dir="ltr" style="overflow-wrap:anywhere">${SETTINGS.email}</a><a href="https://wa.me/${SETTINGS.whatsapp}" dir="ltr">${SETTINGS.phone}</a></div></div><p class="wrap" style="margin-top:28px;font-size:13.5px;opacity:.8">© ${new Date().getFullYear()} Once Upon U. ${f.rights}</p>`;
+ const wa=$("#wa");wa.href=SETTINGS.whatsapp?`https://wa.me/${SETTINGS.whatsapp}`:"#contact";wa.setAttribute("aria-label",L==="ar"?"تواصل عبر واتساب":"Chat on WhatsApp");botLabels()}
+
+/* ===== interactions ===== */
+const nameOK=s=>/^[\p{L}][\p{L}\p{M}' -]{0,19}$/u.test(s.trim());
+const phoneOK=s=>/^(?:\+?962|00962|0)?7[789]\d{7}$/.test(s.replace(/[\s-]/g,""));
+const emailOK=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+function setErr(id,m){const e=$("#"+id);if(e)e.textContent=m||""}
+function bind(h){
+ const st=$("#stars");if(st){let s="";for(let i=0;i<46;i++)s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(2)}s;${Math.random()>.85?"width:5px;height:5px;background:#FFD166":""}"></i>`;st.innerHTML=s}
+ main.querySelectorAll("[data-cat]").forEach(a=>a.onclick=()=>{flt.cat=a.dataset.cat});
+ const cf=$("#cstF");if(cf){drawConst($("#cstIn").value);cf.onsubmit=e=>{e.preventDefault();drawConst($("#cstIn").value)}}
+ const nf=$("#newsF");if(nf)nf.onsubmit=e=>{e.preventDefault();const v=$("#nEmail").value.trim();if(!emailOK(v)){setErr("nErr",t().emailErr);return}setErr("nErr","");nf.reset();toast(t().newsOk)};
+ if(h==="books"){main.querySelectorAll("input[name=cat]").forEach(r=>r.onchange=()=>{flt.cat=r.value;route()});$("#ff").onchange=e=>{flt.fmt=e.target.value;route()};$("#so").onchange=e=>{flt.sort=e.target.value;route()};const q=$("#q");q.oninput=()=>{flt.q=q.value;clearTimeout(q.h);q.h=setTimeout(()=>{route();const n=$("#q");n.focus();n.setSelectionRange(n.value.length,n.value.length)},350)}}
+ const gal=$("#gal");if(gal){main.querySelectorAll("[data-look]").forEach(x=>x.onclick=()=>$("#look").scrollIntoView({behavior:"smooth"}));main.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const dir=(+b.dataset.g)*(document.dir==="rtl"?-1:1);gal.scrollBy({left:dir*gal.firstElementChild.offsetWidth,behavior:"smooth"})});gal.onkeydown=e=>{if(e.key==="ArrowRight")gal.scrollBy({left:300});if(e.key==="ArrowLeft")gal.scrollBy({left:-300})};main.querySelectorAll("input[name=pf]").forEach(r=>r.onchange=()=>W.format=r.value);main.querySelectorAll("[data-start]").forEach(a=>a.onclick=()=>{W.slug=a.dataset.start;W.step=0})}
+ const wz=$("#wiz");if(wz)bindWiz(wz);
+ main.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=cart[+b.dataset.q];i.qty=Math.max(1,Math.min(10,i.qty+ +b.dataset.d));save();route()});
+ main.querySelectorAll("[data-gift]").forEach(c=>c.onchange=()=>{const i=cart[+c.dataset.gift];const base=i.base??(i.price-(i.gift?SETTINGS.giftWrap:0));i.base=base;i.gift=c.checked;i.price=base+(i.gift?SETTINGS.giftWrap:0);save();route()});
+ main.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();route()});
+ const co=$("#co");if(co)bindCo(co)}
+function bindWiz(f){const x=t();
+ main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{W.step=+b.dataset.go;route()});
+ const bk=$("#wBack");if(bk)bk.onclick=()=>{collect();W.step--;route()};
+ const pp=$("#pickPhoto");if(pp){const fi=$("#wPhoto");pp.onclick=()=>fi.click();fi.onchange=()=>{const file=fi.files[0];if(!file)return;if(!/^image\/(jpeg|png)$/.test(file.type)||file.size>8e6){setErr("ePhoto",L==="ar"?"يرجى اختيار صورة JPG أو PNG حتى ٨ ميغابايت.":"Please choose a JPG or PNG up to 8 MB.");return}const r=new FileReader();r.onload=()=>{collect();W.photo=r.result;W.photoName=file.name;route()};r.readAsDataURL(file)};const rm=$("#rmPhoto");if(rm)rm.onclick=()=>{collect();W.photo=null;route()}}
+ main.querySelectorAll("input[name=wF]").forEach(r=>r.onchange=()=>{collect();route()});
+ const wg=$("#wGift");if(wg)wg.onchange=()=>{$("#giftMsgBox").hidden=!wg.checked;if(wg.checked)$("#wGiftMsg").focus()};
+ f.onsubmit=e=>{e.preventDefault();collect();
+  if(W.step===0){let ok=true;if(!nameOK(W.name)){setErr("eName",x.nameErr);ok=false}else setErr("eName");if(!W.age){setErr("eAge",x.ageErr);ok=false}else setErr("eAge");if(!ok){f.querySelector(".err:not(:empty)")?.previousElementSibling?.focus();return}}
+  if(W.step===2&&prod(W.slug).genderReq&&!["boy","girl"].includes(W.gender)){setErr("eG2",x.genderErr);return}
+  if(W.step===2&&W.photo&&!W.consent){setErr("ePhoto",x.consentErr);$("#wCons").focus();return}
+  if(W.step===5){const p=prod(W.slug);if(priceOf(p,W.format)==null)return;cart.push({slug:W.slug,name:W.name.trim(),age:W.age,gender:W.gender,lang:W.lang||L,ded:W.ded,format:W.format,base:p.prices[W.format],gift:W.format==="printed"&&W.gift,giftMsg:W.format==="printed"&&W.gift?W.giftMsg:"",price:p.prices[W.format]+(W.format==="printed"&&W.gift?SETTINGS.giftWrap:0),qty:1,hasPhoto:!!W.photo,consent:W.consent,mkt:W.mkt});save();toast(x.added);Object.assign(W,{step:0,name:"",age:"",gender:"",ded:"",photo:null,consent:false,mkt:false,gift:false,giftMsg:""});location.hash="cart";return}
+  W.step++;route()}}
+function collect(){const v=id=>$("#"+id);if(v("wGift"))W.gift=v("wGift").checked;if(v("wGiftMsg"))W.giftMsg=v("wGiftMsg").value.trim();if(v("wName"))W.name=v("wName").value.trim();if(v("wAge"))W.age=v("wAge").value;if(v("wLang"))W.lang=v("wLang").value;if(v("wDed"))W.ded=v("wDed").value.trim();const g=main.querySelector("input[name=wG]:checked");if(g)W.gender=g.value;const g2=main.querySelector("input[name=wG2]:checked");if(g2)W.gender=g2.value;const s=main.querySelector("input[name=wS]:checked");if(s)W.slug=s.value;const fm=main.querySelector("input[name=wF]:checked");if(fm)W.format=fm.value;if(v("wCons"))W.consent=v("wCons").checked;if(v("wMkt"))W.mkt=v("wMkt").checked}
+function bindCo(f){const x=t();const city=$("#cCity"),area=$("#cArea");
+ const fillA=()=>{area.innerHTML=CITIES[city.value].areas.map(a=>`<option>${esc(a)}</option>`).join("");const {sub}=totals();const s=city.value==="amman"?SHIP.amman:SHIP.other;$("#shipV").textContent=money(s);$("#totV").textContent=money(sub+s)};
+ if(city){city.onchange=fillA;fillA()}
+ main.querySelectorAll("input[name=pay]").forEach(r=>r.onchange=()=>{$("#cliqBox").hidden=r.value!=="cliq"||!r.checked});
+ f.onsubmit=e=>{e.preventDefault();const {printed}=totals();let ok=true;const chk=(id,cond,msg)=>{setErr("e"+id,cond?"":msg);if(!cond&&ok){$("#"+id).focus();ok=false}};
+  chk("cName",$("#cName").value.trim().length>=3,x.nameErr2);chk("cPhone",phoneOK($("#cPhone").value),x.phoneErr);const em=$("#cEmail").value.trim();chk("cEmail",printed?(!em||emailOK(em)):emailOK(em),x.emailErr);if(printed)chk("cStreet",$("#cStreet").value.trim().length>=4,x.streetErr);
+  if(!ok)return;const pay=main.querySelector("input[name=pay]:checked")?.value||"cliq";const ref="OUU-"+Date.now().toString(36).toUpperCase().slice(-6);cart=[];save();main.innerHTML=done(ref,pay);window.scrollTo(0,0)}}
+
+$("#langBtn").onclick=()=>{L=L==="en"?"ar":"en";try{localStorage.setItem("ouu-lang",L)}catch(e){}apply();const pl=W.lang;collect();if(!pl)W.lang="";route()};
+let megaAt=0;
+function bindMega(){const tg=$("#megaT"),m=$("#mega");let h;
+ tg.onclick=()=>{if(!m.hidden&&Date.now()-megaAt<500)return;setMega(m.hidden)};
+ const hov=matchMedia("(hover:hover) and (min-width:881px)");
+ if(hov.matches){tg.onmouseenter=()=>{clearTimeout(h);setMega(true)};[tg,m].forEach(el=>el.onmouseleave=()=>{h=setTimeout(()=>setMega(false),220)});m.onmouseenter=()=>clearTimeout(h)}
+ m.querySelectorAll("[data-mcat]").forEach(a=>a.onclick=()=>{flt.cat=a.dataset.mcat;flt.fmt="all";if(location.hash==="#books")route()});
+ m.querySelectorAll("[data-mfmt]").forEach(a=>a.onclick=()=>{flt.fmt=a.dataset.mfmt;flt.cat="all";if(location.hash==="#books")route()});
+ m.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMega(false)))}
+$("#scrim").onclick=()=>setMega(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#mega").hidden){setMega(false);$("#megaT").focus()}});
+document.addEventListener("click",e=>{if(!$("#mega").hidden&&!e.target.closest("#mega,#megaT,#menuBtn"))setMega(false)});
+let wasMob=matchMedia("(max-width:880px)").matches;addEventListener("resize",()=>{const mb=matchMedia("(max-width:880px)").matches;if(mb!==wasMob){wasMob=mb;renderNav(((location.hash||"#home").slice(1).startsWith("book-")?"books":(location.hash||"#home").slice(1)))}});
+$("#menuBtn").onclick=()=>{const o=$("#links").classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",o)};
+function apply(){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr"}
+/* ===== Name constellation ===== */
+const TR={en:{a:"Adventurous",b:"Brave",c:"Curious",d:"Dreamy",e:"Energetic",f:"Friendly",g:"Gentle",h:"Helpful",i:"Imaginative",j:"Joyful",k:"Kind",l:"Loving",m:"Magical",n:"Noble",o:"Optimistic",p:"Playful",q:"Quick-witted",r:"Radiant",s:"Sparkling",t:"Thoughtful",u:"Unique",v:"Vibrant",w:"Wise",x:"eXtraordinary",y:"Young at heart",z:"Zesty"},
+ ar:{"ا":"أمل","ب":"بهجة","ت":"تفاؤل","ث":"ثقة","ج":"جرأة","ح":"حنان","خ":"خيال","د":"دفء","ذ":"ذكاء","ر":"رحمة","ز":"زهرة","س":"سعادة","ش":"شجاعة","ص":"صدق","ض":"ضياء","ط":"طيبة","ظ":"ظرافة","ع":"عطاء","غ":"غنى القلب","ف":"فرح","ق":"قوة","ك":"كرم","ل":"لطف","م":"مرح","ن":"نور","ه":"هدوء","و":"وفاء","ي":"ينبوع محبة"}};
+function drawConst(raw){const x=t(),name=raw.trim().slice(0,14)||(L==="ar"?"ناي":"Nay");const letters=[...name].filter(c=>/\p{L}/u.test(c));if(!letters.length)return;
+ let h=2166136261;for(const c of name){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}const rnd=()=>{h=(h+0x6D2B79F5)>>>0;let z=h;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return((z^z>>>14)>>>0)/4294967296};
+ const W_=500,H_=300,n=letters.length,rtl=/[\u0600-\u06FF]/.test(name);
+ const pts=letters.map((c,i)=>{const fx=n===1?.5:i/(n-1);const xx=60+fx*(W_-120);return{x:rtl?W_-xx:xx,y:(i%2?140:45)+rnd()*85,c}});
+ let d=pts.map((q,i)=>(i?"L":"M")+q.x.toFixed(1)+" "+q.y.toFixed(1)).join(" "),len=0;for(let i=1;i<n;i++)len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+ let bg="";for(let i=0;i<60;i++)bg+=`<circle cx="${(rnd()*W_).toFixed(0)}" cy="${(rnd()*H_).toFixed(0)}" r="${(rnd()*1.3+.3).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`;
+ const star=(q,i)=>{const R=11,r=4.6;let ps=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r:R;ps.push((q.x+rr*Math.cos(a)).toFixed(1)+","+(q.y+rr*Math.sin(a)).toFixed(1))}
+  const dl=(i*(2.2/Math.max(n-1,1))).toFixed(2);return `<g class="st" style="animation-delay:${dl}s;transform-origin:${q.x}px ${q.y}px"><circle cx="${q.x}" cy="${q.y}" r="20" fill="url(#sg)"/><polygon points="${ps.join(" ")}" fill="#FFD166"/><text class="lt" x="${q.x}" y="${q.y+32}" text-anchor="middle">${esc(q.c.toUpperCase())}</text></g>`};
+ $("#sky").innerHTML=`<svg viewBox="0 0 ${W_} ${H_}" aria-hidden="true"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#FFD166" stop-opacity="0"/></radialGradient></defs>${bg}<path class="ln draw" d="${d}" style="--len:${len.toFixed(0)};stroke-dasharray:${len.toFixed(0)}"/>${pts.map(star).join("")}</svg><div class="cap">${esc(x.cstCap.replace("{n}",name))}</div>`;
+ $("#sky").setAttribute("aria-label",x.cstCap.replace("{n}",name));
+ const map=TR[rtl?"ar":"en"],seen=new Set();const norm1=c=>c.toLowerCase().replace(/[أإآ]/,"ا").replace("ة","ه").replace("ى","ي");
+ $("#traits").innerHTML=letters.map(c=>{const k=norm1(c),tr=map[k];if(!tr||seen.has(k))return"";seen.add(k);return `<li><b>${esc(c.toUpperCase())}</b>${tr}</li>`}).join("");
+ const go=$("#cstGo");go.textContent=x.cstGo.replace("{n}",name);go.onclick=()=>{W.name=name;W.step=0}}
+/* ===== Story Helper chatbot (rule-based, answers from the shop's own content; no AI API connected) ===== */
+const B={en:{title:"Story Helper",sub:"Answers about books, delivery & payment",ph:"Ask a question…",open:"Ask our Story Helper",
+ hi:"Hi! I'm the Once Upon U Story Helper ✨\nAsk me about our books, prices, delivery, CliQ payment or photo privacy.",
+ chips:[["how","How does it work?"],["price","Prices"],["delivery","Delivery"],["pay","Payment"],["photo","Photo privacy"],["human","Talk to us"]],
+ fallback:"I'm not sure about that one. Our team can help directly — message us on WhatsApp or email and we'll reply soon.",create:"Start your book →",wa:"Chat on WhatsApp →"},
+ ar:{title:"مساعد الحكايات",sub:"إجابات عن القصص والتوصيل والدفع",ph:"اكتب سؤالك…",open:"اسأل مساعد الحكايات",
+ hi:"أهلًا! أنا مساعد الحكايات من Once Upon U ✨\nاسألني عن قصصنا، الأسعار، التوصيل، الدفع عبر كليك أو خصوصية الصور.",
+ chips:[["how","كيف تعمل؟"],["price","الأسعار"],["delivery","التوصيل"],["pay","الدفع"],["photo","خصوصية الصور"],["human","تواصل معنا"]],
+ fallback:"ما عندي جواب أكيد على هالسؤال. فريقنا بيساعدك مباشرة، راسلنا على واتساب أو الإيميل وبنرد عليك بأقرب وقت.",create:"ابدأ كتابك ←",wa:"راسلنا على واتساب ←"}};
+const norm=q=>q.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const INT={greet:["hi","hello","hey","مرحبا","هلا","اهلا","السلام","مساء","صباح"],how:["how","work","personal","custom","تخصيص","كيف","طريقه","شخصي","اسم","يشتغل"],
+ price:["price","cost","much","jod","سعر","اسعار","بكم","قديش","كم سعر","دينار","تكلفه","ثمن"],delivery:["deliver","shipping","ship","city","توصيل","شحن","يوصل","توصلو","محافظه","عمان","اربد","زرقاء","عقبه"],
+ time:["how long","time","days","when","ready","متي","مده","ايام","يوم","وقت","جاهز","بيجهز"],pay:["pay","cliq","cash","card","bank","دفع","كليك","كاش","استلام","بطاقه","تحويل","بنك","فيزا"],
+ photo:["photo","picture","privacy","image","delete","صوره","صور","خصوصيه","امان","حذف"],pdf:["pdf","digital","email copy","رقمي","الكتروني","نسخه"],
+ books:["story","stories","book","nay","star","dinosaur","tino","ديناصور","تينو","قصه","قصص","كتاب","كتب","ناي","نجوم"],age:["age","old","year","عمر","سن","سنه","سنوات"],
+ lang:["language","arabic","english","لغه","عربي","انجليزي"],change:["change","edit","mistake","تعديل","تغيير","غلط","خطا"],
+ track:["track","status","my order","order","تتبع","طلبي","حاله","الطلب","وين"],human:["whatsapp","phone","call","email","contact","human","talk","واتس","رقم","تلفون","اتصل","تواصل","ايميل","بريد","موظف","احكي","حدا","اكلم","بشري"],
+ gift:["gift","wrap","birthday","eid","هديه","هدايا","تغليف","مغلف","عيد","ميلاد","مناسبه"]};
+function answer(k){const ar=L==="ar",P=PRODUCTS,S=SETTINGS,m=money;const list=P.map(p=>"• "+p.title[L]).join("\n");
+ const A={greet:ar?"أهلًا وسهلًا! كيف بقدر أساعدك؟":"Hello! How can I help you today?",
+ how:ar?"الفكرة بسيطة:\n١. تكتب اسم طفلك وعمره ولغة الكتاب\n٢. تختار القصة\n٣. تضيف صورة وإهداء (اختياري)\n٤. تختار مطبوع أو PDF\nوفريقنا يجهّز الكتاب وطفلك بطله، ويرسله لك للموافقة قبل الطباعة.":"It's simple:\n1. Tell us your child's name, age and book language\n2. Choose the story\n3. Add a photo and dedication (optional)\n4. Pick printed or PDF\nOur team prepares the book with your child as the hero and sends it for your approval before printing.",
+ price:P.map(p=>`${p.title[L]}:\n`+p.formats.map(f=>`• ${f==="printed"?(ar?"مطبوع":"Printed"):"PDF"}: ${showP(priceOf(p,f))}`).join("\n")).join("\n\n")+(ar?`\n\nالتوصيل: ${m(SHIP.amman)} داخل عمّان، ${m(SHIP.other)} خارج عمّان.\nتغليف الهدية: +${m(S.giftWrap)}`:`\n\nDelivery: ${m(SHIP.amman)} in Amman, ${m(SHIP.other)} outside Amman.\nGift wrapping: +${m(S.giftWrap)}`),
+ delivery:ar?`نوصل لكل محافظات الأردن 🚚\n• داخل عمّان: ${m(SHIP.amman)}\n• خارج عمّان: ${m(SHIP.other)}\nالتوصيل عادة ١–٢ يوم بعد تجهيز الكتاب. نسخ PDF تُرسل على الإيميل بدون توصيل.`:`We deliver across Jordan 🚚\n• Amman: ${m(SHIP.amman)}\n• Outside Amman: ${m(SHIP.other)}\nDelivery usually takes 1–2 days after the book is ready. PDFs are emailed, no delivery fee.`,
+ time:ar?"الكتاب المطبوع بياخذ تقريبًا ٥–٧ أيام عمل للتجهيز، وبعدها ١–٢ يوم توصيل. نسخة PDF بتوصلك على الإيميل خلال ٢–٣ أيام عمل.":"Printed books take about 5–7 working days to prepare, then 1–2 days for delivery. PDFs are emailed within 2–3 working days.",
+ pay:ar?`طرق الدفع:\n• الدفع عند الاستلام (للكتب المطبوعة)\n• كليك CliQ على الاسم المستعار: ${S.cliqAlias}\nبعد التحويل اكتب رقم طلبك بملاحظة الحوالة، وبنأكد الدفع ونبدأ بالكتاب.`:`Payment options:\n• Cash on delivery (printed books)\n• CliQ to our alias: ${S.cliqAlias}\nAfter transferring, add your order reference in the note and we'll confirm and start your book.`,
+ photo:ar?"صورة طفلك أمانة 🔒\n• تُحفظ بشكل خاص وما بتنعرض على أي رابط عام\n• تُستخدم بس لصنع كتابك\n• ما بنستخدمها بالتسويق إلا بإذن صريح منك، وأبدًا لتدريب الذكاء الاصطناعي\n• بتنحذف تلقائيًا بعد التوصيل، وبتقدري تطلبي حذفها أبكر.":"Your child's photo is safe with us 🔒\n• Stored privately, never at a public link\n• Used only to make your book\n• Never used in marketing without your explicit permission, and never for AI training\n• Deleted automatically after delivery, or sooner on request.",
+ pdf:ar?`نعم، كل قصة متوفرة كنسخة PDF عالية الدقة بتوصلك على الإيميل بعد تأكيد الدفع عبر كليك. السعر يبدأ من ${m(Math.min(...P.map(p=>p.prices.pdf).filter(v=>v!=null)))}.`:`Yes — every story comes as a high-resolution PDF, emailed after your CliQ payment is confirmed. From ${m(Math.min(...P.map(p=>p.prices.pdf).filter(v=>v!=null)))}.`,
+ books:(ar?"قصصنا المتوفرة حاليًا:\n":"Our stories right now:\n")+list+(ar?"\n\nوقصص جديدة قريبًا ✨":"\n\nMore stories coming soon ✨"),
+ age:P.map(p=>`${p.title[L]}: ${ar?"مناسبة لعمر":"ages"} ${p.age}`).join("\n"),
+ lang:ar?"كل كتاب متوفر بالعربي أو بالإنجليزي أو ثنائي اللغة، وبتختاري اللغة بأول خطوة.":"Every book is available in Arabic, English or bilingual — you choose in the first step.",
+ change:ar?"أكيد! بنرسلك صفحات طفلك للموافقة قبل الطباعة، وأي تعديل بتطلبيه قبلها. راسلينا على واتساب مع رقم الطلب.":"Of course! We send your child's pages for approval before printing, and you can request changes then. Message us on WhatsApp with your order reference.",
+ track:ar?"بتوصلك تحديثات لحالة طلبك (مؤكد، قيد التجهيز، تم الشحن، تم التوصيل). وإذا بدك تسألي عن طلب معيّن، راسلينا على واتساب مع الرقم المرجعي.":"You'll get status updates (Confirmed, In Production, Shipped, Delivered). For a specific order, message us on WhatsApp with your reference.",
+ human:ar?`يسعدنا نحكي معك 💛\n• واتساب / اتصال: ${S.phone}\n• الإيميل: ${S.email}`:`We'd love to hear from you 💛\n• WhatsApp / call: ${S.phone}\n• Email: ${S.email}`,
+ gift:ar?`القصة المخصصة هدية مميزة لأعياد الميلاد والعيد والمولود الجديد 🎁\n• تغليف هدية فاخر (ورق كحلي، شريطة ذهبية وبطاقة نجمة) بـ ${m(S.giftWrap)} إضافية للكتب المطبوعة\n• بطاقة برسالتك الخاصة\n• وإهداء يُطبع بأول الكتاب`:`A personalized story makes a lovely birthday, Eid or new-sibling gift 🎁\n• Premium gift wrapping (midnight-blue paper, gold ribbon, star tag) for +${m(S.giftWrap)} on printed books\n• A gift card with your own message\n• A dedication printed at the front of the book`};
+ const links={how:"create",price:"create",books:"books",human:"wa",change:"wa",track:"wa",gift:"create"};return {t:A[k],l:links[k]}}
+function classify(q){const n=norm(q);let best=null,sc=0;for(const [k,ws] of Object.entries(INT)){let c=0;for(const w of ws)if(n.includes(norm(w)))c+=w.length>3?2:1;if(k==="books"||k==="greet")c*=.5;if(c>sc){sc=c;best=k}}return best}
+const log=$("#log");
+function addMsg(text,who,link){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ if(link){const b=B[L],a=document.createElement("a");a.style.display="block";a.style.marginTop="6px";if(link==="wa"){a.href=`https://wa.me/${SETTINGS.whatsapp}`;a.textContent=b.wa;a.target="_blank";a.rel="noopener"}else{a.href="#"+link;a.textContent=link==="create"?b.create:(L==="ar"?"شوف القصص ←":"See the stories →");a.onclick=()=>closeBot()}d.appendChild(a)}
+ log.appendChild(d);log.scrollTop=log.scrollHeight}
+function reply(q,key){addMsg(q,"u");const k=key||classify(q);const ty=document.createElement("div");ty.className="msg b";ty.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';log.appendChild(ty);log.scrollTop=log.scrollHeight;
+ setTimeout(()=>{ty.remove();if(k){const r=answer(k);addMsg(r.t,"b",r.l)}else addMsg(B[L].fallback,"b","wa")},450)}
+function botLabels(){const b=B[L];$("#botTitle").textContent=b.title;$("#botSub").textContent=b.sub;$("#botIn").placeholder=b.ph;$("#botIn").setAttribute("aria-label",b.ph);$("#botBtn").setAttribute("aria-label",b.open);$("#botX").setAttribute("aria-label",L==="ar"?"إغلاق":"Close");
+ $("#qr").innerHTML=b.chips.map(c=>`<button type="button" data-k="${c[0]}">${c[1]}</button>`).join("");$("#qr").querySelectorAll("button").forEach(x=>x.onclick=()=>reply(x.textContent,x.dataset.k))}
+function openBot(){$("#bot").hidden=false;$("#botBtn").hidden=true;$("#wa").hidden=true;if(!log.children.length)addMsg(B[L].hi,"b");$("#botIn").focus()}
+function closeBot(){$("#bot").hidden=true;$("#botBtn").hidden=false;$("#wa").hidden=false;$("#botBtn").focus()}
+$("#botBtn").onclick=openBot;$("#botX").onclick=closeBot;$("#bot").onkeydown=e=>{if(e.key==="Escape")closeBot()};
+$("#botF").onsubmit=e=>{e.preventDefault();const i=$("#botIn"),q=i.value.trim();if(!q)return;i.value="";reply(q)};
+window.addEventListener("hashchange",route);apply();save();route();
+}
+</script>
+</body>
+</html>
